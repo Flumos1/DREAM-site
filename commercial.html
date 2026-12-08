@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коммерция и лицензии — DREAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000510;--panel:#0a0f1a;--panel2:#0d1424;--line:#1a2535;--line2:#0f1d2e;
+    --ink:#c8d8e8;--muted:#8899aa;--dim:#4a5a6a;
+    --neon:#00ff88;--amber:#ffaa00;--red:#ff3355;--cyan:#00ccff;
+    --grid-color:rgba(0,255,136,.045);--scanline:rgba(0,0,0,.35);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--mono);line-height:1.5;
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+    background-image:linear-gradient(var(--grid-color) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-color) 1px,transparent 1px);
+    background-size:40px 40px;}
+  a{color:var(--neon);text-decoration:none}
+  a:hover{text-decoration:underline;color:#66ffaa}
+  body::after{content:"";position:fixed;inset:0;
+    background:repeating-linear-gradient(0deg,var(--scanline) 0px,var(--scanline) 1px,transparent 1px,transparent 3px);
+    pointer-events:none;z-index:9999;opacity:.18;}
+  .ticker-wrap{background:#000;border-bottom:1px solid var(--neon);overflow:hidden;white-space:nowrap;
+    padding:7px 0;position:sticky;top:0;z-index:100;box-shadow:0 0 20px rgba(0,255,136,.12);}
+  .ticker-track{display:inline-block;animation:ticker-scroll 55s linear infinite;}
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused}
+  @keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ticker-item{display:inline-block;padding:0 32px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);}
+  .ticker-item .sym{color:var(--cyan);margin-right:6px}
+  .ticker-item .val{color:var(--ink)}
+  .ticker-item .up{color:var(--neon)}
+  .ticker-item .dn{color:var(--red)}
+  .ticker-sep{color:var(--dim);margin:0 8px}
+  .sheet{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:16px}
+  .mark{width:42px;height:42px;border:1px solid var(--neon);border-radius:6px;position:relative;flex:none;
+    box-shadow:0 0 18px rgba(0,255,136,.25) inset,0 0 10px rgba(0,255,136,.15);}
+  .mark svg{position:absolute;inset:5px}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+  .brand-name{margin:5px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 20px rgba(0,255,136,.4)}
+  .brand-sub{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .stamp{border:1px solid var(--red);color:var(--red);border-radius:4px;padding:8px 12px;
+    font:700 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;
+    transform:rotate(-1.2deg);background:rgba(255,51,85,.06);
+    animation:stamp-blink 2.4s ease-in-out infinite;max-width:280px;}
+  @keyframes stamp-blink{
+    0%,100%{box-shadow:0 0 6px rgba(255,51,85,.3)}
+    50%{box-shadow:0 0 18px rgba(255,51,85,.7),0 0 4px rgba(255,51,85,.5) inset}}
+  .breadcrumb{font:500 11px/1 var(--mono);color:var(--dim);margin-bottom:20px;letter-spacing:.06em;}
+  .breadcrumb a{color:var(--muted)}
+  .breadcrumb a:hover{color:var(--neon)}
+  .hero{margin:0 0 32px}
+  .hero-label{font:600 10px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+    color:var(--neon);margin-bottom:12px}
+  .hero h2{margin:0 0 12px;font-size:28px;font-weight:700;line-height:1.2;color:#fff}
+  .hero p{margin:0 0 10px;font-size:13px;color:var(--muted);max-width:720px;line-height:1.65}
+  .cursor{display:inline-block;width:8px;height:14px;background:var(--neon);
+    vertical-align:middle;margin-left:4px;animation:cur-blink 1s step-end infinite;}
+  @keyframes cur-blink{0%,100%{opacity:1}50%{opacity:0}}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:18px 20px;position:relative;overflow:hidden;}
+  .card::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 4px);
+    pointer-events:none;opacity:.6;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.7}
+  .card.neon::before{background:var(--neon)}
+  .card.amber::before{background:var(--amber)}
+  .card.red::before{background:var(--red)}
+  .card h2{margin:0 0 12px;font:700 9px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);}
+  .card p{margin:0 0 8px;font-size:13px;line-height:1.6}
+  .lead{font-size:14px!important;line-height:1.55!important;color:var(--ink)!important}
+  .note{font-size:11.5px;color:var(--muted)}
+  ul.feat{list-style:none;padding:0}
+  ul.feat li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line2);font-size:13px;
+    position:relative;color:var(--ink);}
+  ul.feat li:last-child{border-bottom:0}
+  ul.feat li::before{content:"▸";position:absolute;left:0;color:var(--neon);font-size:11px;top:9px}
+  .pill{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    padding:3px 8px;border-radius:3px;}
+  .pill-neon{background:rgba(0,255,136,.12);color:var(--neon);border:1px solid rgba(0,255,136,.3)}
+  .pill-amber{background:rgba(255,170,0,.12);color:var(--amber);border:1px solid rgba(255,170,0,.3)}
+  .pill-red{background:rgba(255,51,85,.12);color:var(--red);border:1px solid rgba(255,51,85,.3)}
+  .pill-cyan{background:rgba(0,204,255,.1);color:var(--cyan);border:1px solid rgba(0,204,255,.25)}
+  /* gate rows */
+  .gate{display:flex;gap:14px;align-items:flex-start;padding:12px 0;
+    border-bottom:1px solid var(--line2);font-size:13px;}
+  .gate:last-child{border-bottom:0}
+  .gate-num{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--neon);
+    display:flex;align-items:center;justify-content:center;
+    font:700 11px/1 var(--mono);color:var(--neon);}
+  .gate-body{flex:1}
+  .gate-title{color:var(--ink);font-weight:600;margin-bottom:4px}
+  .gate-desc{font-size:12px;color:var(--muted);line-height:1.6}
+  /* stage row */
+  .stage-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:12.5px;align-items:baseline;}
+  .stage-row:last-child{border-bottom:0}
+  .stage-label{flex:none;width:80px;font-size:11px;color:var(--dim)}
+  .stage-status{flex:none;width:100px}
+  .stage-desc{flex:1;color:var(--muted);font-size:12px}
+  /* contact */
+  .contact-block{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px}
+  .contact-email{font:700 18px/1 var(--mono);color:var(--neon);
+    text-shadow:0 0 14px rgba(0,255,136,.4)}
+  .warn-banner{background:rgba(255,51,85,.06);border:1px solid var(--red);border-radius:6px;
+    padding:14px 20px;margin:20px 0;color:var(--red);font:700 11px/1.6 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase;text-align:center;
+    animation:stamp-blink 2.4s ease-in-out infinite;}
+  .glow-div{height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);
+    opacity:.3;margin:28px 0;}
+  .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+  .foot p{margin:0 0 5px}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
+  .nav-links a{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted);
+    text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:5px 10px;}
+  .nav-links a:hover{color:var(--neon);border-color:var(--neon);text-decoration:none}
+  .nav-links a.active{color:var(--neon);border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)}
+  section{margin-bottom:24px}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap" aria-label="Рыночные данные">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<div class="sheet">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="2,22 8,14 14,18 20,8 26,12 30,6"
+            stroke="#00ff88" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="20" y1="8" x2="20" y2="30" stroke="#ff3355" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
+          <text x="21" y="20" fill="#ff3355" font-size="5" font-family="monospace" opacity=".9">VaR</text>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">DREAM · RISK TERMINAL</div>
+        <div class="brand-name">DREAM<span class="cursor"></span></div>
+        <div class="brand-sub">Dynamic Risk Evaluation and Adaptive Modeling</div>
+      </div>
+    </div>
+    <div>
+      <div class="stamp">RESEARCH_ONLY<br>Не инвестиционная рекомендация</div>
+      <div class="nav-links">
+        <a href="science.html">Наука</a>
+        <a href="references.html">Литература</a>
+        <a href="commercial.html" class="active">Коммерция</a>
+        <a href="roadmap.html">План</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="breadcrumb"><a href="index.html">DREAM</a> ▸ Коммерция и лицензии</div>
+
+  <div class="hero">
+    <div class="hero-label">▸ COMMERCIAL · LICENCES · ADMISSION=FALSE · STAGE 3</div>
+    <h2>Коммерция и лицензии</h2>
+    <p>Условия применения DREAM, матрица лицензий источников данных, пути к коммерческому использованию и текущий статус допуска. Коммерческое применение возможно только после прохождения всех ворот.</p>
+  </div>
+
+  <!-- СТАТУС ДОПУСКА -->
+  <section>
+    <div class="card red">
+      <h2>Статус допуска · Декабрь 2026</h2>
+      <p class="lead" style="color:var(--red)">admission = false</p>
+      <p>Ни одна модель DREAM не допущена к коммерческому или операционному применению. Платформа находится в стадии 3 — разработка загрузчиков реальных данных.</p>
+      <p class="note">Коммерческое применение возможно только после: (1) завершения этапа 3, (2) прохождения протокола «превзойти» с предрегистрированным коммитом, (3) независимого отчёта и решения владельца, (4) чистой матрицы лицензий на каждый ряд данных в продукте.</p>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ВОРОТА ДО КОММЕРЦИИ -->
+  <section>
+    <div class="card amber">
+      <h2>Ворота до коммерческого применения</h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Переход каждого этапа требует решения владельца. Автоматическое внедрение запрещено.</p>
+      <div>
+        <div class="gate">
+          <div class="gate-num">3</div>
+          <div class="gate-body">
+            <div class="gate-title">Этап 3 — Реальные данные <span class="pill pill-cyan" style="margin-left:6px">IN PROGRESS</span></div>
+            <div class="gate-desc">Загрузчики US Treasury, ECB, World Bank. Масштаб факторов до 1 000+. Гипотетические стрессы. Теневой трек.</div>
+          </div>
+        </div>
+        <div class="gate">
+          <div class="gate-num" style="border-color:var(--dim);color:var(--dim)">4</div>
+          <div class="gate-body">
+            <div class="gate-title" style="color:var(--dim)">Этап 4 — Самообучение <span class="pill pill-amber" style="margin-left:6px">PLANNED</span></div>
+            <div class="gate-desc">Кандидаты параметров, факторов и методов. Теневой трек. Мониторинг и откат. Контроль FDR.</div>
+          </div>
+        </div>
+        <div class="gate">
+          <div class="gate-num" style="border-color:var(--dim);color:var(--dim)">5</div>
+          <div class="gate-body">
+            <div class="gate-title" style="color:var(--dim)">Этап 5 — Продукт <span class="pill pill-amber" style="margin-left:6px">PLANNED</span></div>
+            <div class="gate-desc">Отчёт по портфелю клиента. API. Интерфейс. Матрица прав на каждый ряд данных в продукте. Пилот с владельцем как первым пользователем.</div>
+          </div>
+        </div>
+        <div class="gate">
+          <div class="gate-num" style="border-color:var(--amber);color:var(--amber)">✓</div>
+          <div class="gate-body">
+            <div class="gate-title" style="color:var(--amber)">Протокол «превзойти»</div>
+            <div class="gate-desc">Коммит до расчёта. Финальный период не трогается до фиксации модели. Открытые эталоны: RiskMetrics/EWMA, GARCH(1,1), историческая волатильность. Порог: +2 к логарифмической оценке или статистически значимое улучшение QLIKE (тест Дибольда–Мариано). Отрицательный результат публикуется.</div>
+          </div>
+        </div>
+        <div class="gate">
+          <div class="gate-num" style="border-color:var(--amber);color:var(--amber)">✓</div>
+          <div class="gate-body">
+            <div class="gate-title" style="color:var(--amber)">Чистая матрица лицензий</div>
+            <div class="gate-desc">Каждый ряд данных в продукте должен иметь лицензию, разрешающую коммерческое распространение. Текущий блок: акции (OHLCV) и крипто — нет VERIFIED-источника бесплатно.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- МАТРИЦА ЛИЦЕНЗИЙ -->
+  <section>
+    <div class="card">
+      <h2>Матрица лицензий · Статус по классам активов</h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Для коммерческого продукта нужна лицензия VERIFIED на каждый ряд. Текущий срез — 07.12.2026.</p>
+
+      <div class="stage-row">
+        <div class="stage-label">Облигации</div>
+        <div class="stage-status"><span class="pill pill-neon">VERIFIED</span></div>
+        <div class="stage-desc">US Treasury (public domain), ECB (коммерческое разрешено), Fed H.10 (public domain)</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Валюты (FX)</div>
+        <div class="stage-status"><span class="pill pill-neon">VERIFIED</span></div>
+        <div class="stage-desc">ECB EXR (коммерческое разрешено), Fed H.10 (~25 пар к USD, public domain)</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Сырьё</div>
+        <div class="stage-status"><span class="pill pill-neon">VERIFIED</span></div>
+        <div class="stage-desc">EIA API (public domain), World Bank Pink Sheet (CC BY 4.0), CFTC COT (public domain)</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Справочник</div>
+        <div class="stage-status"><span class="pill pill-neon">VERIFIED</span></div>
+        <div class="stage-desc">GLEIF LEI (CC0), SEC EDGAR (public domain) — отчётность, не цены</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Акции (цены)</div>
+        <div class="stage-status"><span class="pill pill-red">БЛОК</span></div>
+        <div class="stage-desc">Нет VERIFIED-источника OHLCV бесплатно. Alpha Vantage, Tiingo — RESEARCH_ONLY. Путь: письменное соглашение (premium@alphavantage.co) или лицензия биржи.</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Крипто (цены)</div>
+        <div class="stage-status"><span class="pill pill-red">БЛОК</span></div>
+        <div class="stage-desc">Binance, Coinbase, CoinGecko — RESEARCH_ONLY. On-chain через Infura — CONDITIONAL (jurist: PENDING). Путь: Kraken коммерческая лицензия (marketdata@kraken.com).</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">Волатильность</div>
+        <div class="stage-status"><span class="pill pill-amber">PARTIAL</span></div>
+        <div class="stage-desc">Cboe VIX — BLOCKED_HERE. Замена: реализованная волатильность из собственных цен — VERIFIED для облигаций/FX/сырья.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ДЛЯ КОГО -->
+  <section>
+    <div class="card">
+      <h2>Целевые пользователи</h2>
+      <p class="lead">После допуска платформа строится для конкретных пользователей, не абстрактного «рынка».</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card neon">
+        <h2>Собственные портфели и фонды</h2>
+        <p>Владелец платформы — первый пользователь. Инструмент проверяется на реальном портфеле до любого внешнего применения. Только после пилота — переход к внешним клиентам.</p>
+      </div>
+      <div class="card">
+        <h2>Управляющие компании и фонды</h2>
+        <p>Факторный анализ риска, VaR и ES для портфелей под управлением. Проверяемые прогнозы вместо «чёрного ящика». Публичный журнал — основной коммерческий аргумент.</p>
+      </div>
+      <div class="card">
+        <h2>Банки и страховщики</h2>
+        <p>Стресс-тесты по историческим кризисам, оценка концентрации факторного риска, мониторинг нарушений VaR. Совместимость с Basel III/IV — по методологии после верификации.</p>
+      </div>
+      <div class="card">
+        <h2>Исследователи</h2>
+        <p>Открытая методика, бесплатные источники, воспроизводимые результаты. Лицензия на данные проверяется по каждому ряду. Исследовательская лицензия — до коммерческого продукта.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ПУТИ К КОММЕРЧЕСКИМ ДАННЫМ -->
+  <section>
+    <div class="card amber">
+      <h2>Пути к коммерческим данным · Открытые вопросы</h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Два блокирующих класса: акции (OHLCV) и крипто. Ниже — проверенные пути, зафиксированные в реестре.</p>
+      <ul class="feat">
+        <li><strong style="color:var(--amber)">Alpha Vantage</strong> — коммерческое соглашение по запросу (premium@alphavantage.co). Черновик письма: registers/alphavantage-commercial-request-draft.md. Статус: письмо не отправлено.</li>
+        <li><strong style="color:var(--amber)">Kraken</strong> — письменная коммерческая лицензия (marketdata@kraken.com). Черновик: registers/kraken-commercial-request-draft.md. Статус: письмо не отправлено.</li>
+        <li><strong style="color:var(--cyan)">On-chain крипто через Infura/Alchemy</strong> — Consensys ToS разрешает коммерческие приложения. On-chain данные публичны по природе. Статус jurist: PENDING. Не заменяет биржевые OHLCV-цены.</li>
+        <li><strong style="color:var(--neon)">Государственные биржи</strong> — данные, публикуемые как Open Government Data (пример: TWSE Тайвань). OSINT-агент ведёт поиск аналогов по всем странам. Часть недоступна с этой машины (DNS, блок по стране).</li>
+        <li><strong style="color:var(--neon)">OECD CC BY 4.0</strong> — квартальные индексы стран. Лицензия чистая, но рабочий SDMX-endpoint требует уточнения (404 по старому пути).</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- КОНТАКТ -->
+  <section>
+    <div class="card neon">
+      <h2>Контакт · Пилот и исследовательская лицензия</h2>
+      <p class="lead">Вопросы, пилотное сотрудничество, исследовательская лицензия — до коммерческого продукта (этап 3→5).</p>
+      <p class="note">Платформа находится в стадии исследования и разработки. Коммерческое применение — после завершения этапа 3 и прохождения протокола проверки. DREAM — инструмент поддержки решений, не инвестиционный советник.</p>
+      <div class="contact-block">
+        <a class="contact-email" href="mailto:braimstill@gmail.com">braimstill@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="warn-banner">⚠ RESEARCH_ONLY — ни одна модель не допущена к применению · admission=false ⚠</div>
+
+  <div class="foot">
+    <p>DREAM · Dynamic Risk Evaluation and Adaptive Modeling · <a href="index.html">Главная</a> · <a href="science.html">Наука</a> · <a href="references.html">Литература</a> · <a href="roadmap.html">План</a></p>
+    <p>RESEARCH_ONLY — не является инвестиционной рекомендацией · Декабрь 2026</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var tickers=[
+    {sym:"ETH",val:"$1 457",chg:"+2.14%",up:true},
+    {sym:"BTC",val:"$47 280",chg:"+0.83%",up:true},
+    {sym:"GOLD",val:"$2 648",chg:"-0.31%",up:false},
+    {sym:"WTI",val:"$74.12",chg:"-1.07%",up:false},
+    {sym:"BRENT",val:"$78.44",chg:"-0.92%",up:false},
+    {sym:"EUR/USD",val:"1.0548",chg:"+0.18%",up:true},
+    {sym:"10Y UST",val:"4.38%",chg:"+3bp",up:false},
+    {sym:"VIX",val:"16.4",chg:"-0.8",up:false},
+    {sym:"SPX",val:"5 892",chg:"+0.27%",up:true},
+  ];
+  function buildTicker(){
+    return tickers.map(function(t){
+      var c=t.up?"up":"dn",a=t.up?"▲":"▼";
+      return'<span class="ticker-item"><span class="sym">'+t.sym+'</span><span class="val">'+t.val+'</span><span class="'+c+'"> '+a+' '+t.chg+'</span></span><span class="ticker-sep">|</span>';
+    }).join("");
+  }
+  var h=buildTicker();
+  document.getElementById("ticker-track").innerHTML=h+h;
+})();
+</script>
+</body>
+</html>

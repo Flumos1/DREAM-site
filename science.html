@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наука и метод — DREAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000510;--panel:#0a0f1a;--panel2:#0d1424;--line:#1a2535;--line2:#0f1d2e;
+    --ink:#c8d8e8;--muted:#8899aa;--dim:#4a5a6a;
+    --neon:#00ff88;--amber:#ffaa00;--red:#ff3355;--cyan:#00ccff;
+    --grid-color:rgba(0,255,136,.045);--scanline:rgba(0,0,0,.35);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--mono);line-height:1.5;
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+    background-image:linear-gradient(var(--grid-color) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-color) 1px,transparent 1px);
+    background-size:40px 40px;}
+  a{color:var(--neon);text-decoration:none}
+  a:hover{text-decoration:underline;color:#66ffaa}
+  body::after{content:"";position:fixed;inset:0;
+    background:repeating-linear-gradient(0deg,var(--scanline) 0px,var(--scanline) 1px,transparent 1px,transparent 3px);
+    pointer-events:none;z-index:9999;opacity:.18;}
+  .ticker-wrap{background:#000;border-bottom:1px solid var(--neon);overflow:hidden;white-space:nowrap;
+    padding:7px 0;position:sticky;top:0;z-index:100;box-shadow:0 0 20px rgba(0,255,136,.12);}
+  .ticker-track{display:inline-block;animation:ticker-scroll 55s linear infinite;}
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused}
+  @keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ticker-item{display:inline-block;padding:0 32px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);}
+  .ticker-item .sym{color:var(--cyan);margin-right:6px}
+  .ticker-item .val{color:var(--ink)}
+  .ticker-item .up{color:var(--neon)}
+  .ticker-item .dn{color:var(--red)}
+  .ticker-sep{color:var(--dim);margin:0 8px}
+  .sheet{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:16px}
+  .mark{width:42px;height:42px;border:1px solid var(--neon);border-radius:6px;position:relative;flex:none;
+    box-shadow:0 0 18px rgba(0,255,136,.25) inset,0 0 10px rgba(0,255,136,.15);}
+  .mark svg{position:absolute;inset:5px}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+  .brand-name{margin:5px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 20px rgba(0,255,136,.4)}
+  .brand-sub{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .stamp{border:1px solid var(--red);color:var(--red);border-radius:4px;padding:8px 12px;
+    font:700 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;
+    transform:rotate(-1.2deg);background:rgba(255,51,85,.06);
+    animation:stamp-blink 2.4s ease-in-out infinite;max-width:280px;}
+  @keyframes stamp-blink{
+    0%,100%{box-shadow:0 0 6px rgba(255,51,85,.3)}
+    50%{box-shadow:0 0 18px rgba(255,51,85,.7),0 0 4px rgba(255,51,85,.5) inset}}
+  .breadcrumb{font:500 11px/1 var(--mono);color:var(--dim);margin-bottom:20px;letter-spacing:.06em;}
+  .breadcrumb a{color:var(--muted)}
+  .breadcrumb a:hover{color:var(--neon)}
+  .hero{margin:0 0 32px}
+  .hero-label{font:600 10px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+    color:var(--neon);margin-bottom:12px}
+  .hero h2{margin:0 0 12px;font-size:28px;font-weight:700;line-height:1.2;color:#fff}
+  .hero p{margin:0 0 10px;font-size:13px;color:var(--muted);max-width:720px;line-height:1.65}
+  .cursor{display:inline-block;width:8px;height:14px;background:var(--neon);
+    vertical-align:middle;margin-left:4px;animation:cur-blink 1s step-end infinite;}
+  @keyframes cur-blink{0%,100%{opacity:1}50%{opacity:0}}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:18px 20px;position:relative;overflow:hidden;}
+  .card::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 4px);
+    pointer-events:none;opacity:.6;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.7}
+  .card.neon::before{background:var(--neon)}
+  .card.amber::before{background:var(--amber)}
+  .card.red::before{background:var(--red)}
+  .card h2{margin:0 0 12px;font:700 9px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);}
+  .card p{margin:0 0 8px;font-size:13px;line-height:1.6}
+  .lead{font-size:14px!important;line-height:1.55!important;color:var(--ink)!important}
+  .note{font-size:11.5px;color:var(--muted)}
+  /* formula block */
+  .formula{
+    background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--neon);
+    border-radius:4px;padding:14px 18px;margin:12px 0;font-size:13px;
+    color:var(--neon);letter-spacing:.03em;line-height:1.8;overflow-x:auto;
+  }
+  .formula .cmt{color:var(--dim);font-size:11px;margin-left:16px}
+  /* data table */
+  .dtable{width:100%;border-collapse:collapse;font:500 12px/1.4 var(--mono)}
+  .dtable td,.dtable th{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top;text-align:left}
+  .dtable th{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    border-bottom:1px solid var(--line);padding-bottom:10px;font-weight:700}
+  .dtable td:first-child{color:var(--cyan);white-space:nowrap;font-size:11px}
+  /* feature list */
+  ul.feat{list-style:none;padding:0}
+  ul.feat li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line2);font-size:13px;
+    position:relative;color:var(--ink);}
+  ul.feat li:last-child{border-bottom:0}
+  ul.feat li::before{content:"▸";position:absolute;left:0;color:var(--neon);font-size:11px;top:9px}
+  /* pill */
+  .pill{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    padding:3px 8px;border-radius:3px;}
+  .pill-neon{background:rgba(0,255,136,.12);color:var(--neon);border:1px solid rgba(0,255,136,.3)}
+  .pill-amber{background:rgba(255,170,0,.12);color:var(--amber);border:1px solid rgba(255,170,0,.3)}
+  .pill-red{background:rgba(255,51,85,.12);color:var(--red);border:1px solid rgba(255,51,85,.3)}
+  .pill-cyan{background:rgba(0,204,255,.1);color:var(--cyan);border:1px solid rgba(0,204,255,.25)}
+  .warn-banner{background:rgba(255,51,85,.06);border:1px solid var(--red);border-radius:6px;
+    padding:14px 20px;margin:20px 0;color:var(--red);font:700 11px/1.6 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase;text-align:center;
+    animation:stamp-blink 2.4s ease-in-out infinite;}
+  .glow-div{height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);
+    opacity:.3;margin:28px 0;}
+  .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+  .foot p{margin:0 0 5px}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
+  .nav-links a{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted);
+    text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:5px 10px;}
+  .nav-links a:hover{color:var(--neon);border-color:var(--neon);text-decoration:none}
+  .nav-links a.active{color:var(--neon);border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)}
+  section{margin-bottom:24px}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap" aria-label="Рыночные данные">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<div class="sheet">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="2,22 8,14 14,18 20,8 26,12 30,6"
+            stroke="#00ff88" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="20" y1="8" x2="20" y2="30" stroke="#ff3355" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
+          <text x="21" y="20" fill="#ff3355" font-size="5" font-family="monospace" opacity=".9">VaR</text>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">DREAM · RISK TERMINAL</div>
+        <div class="brand-name">DREAM<span class="cursor"></span></div>
+        <div class="brand-sub">Dynamic Risk Evaluation and Adaptive Modeling</div>
+      </div>
+    </div>
+    <div>
+      <div class="stamp">RESEARCH_ONLY<br>Не инвестиционная рекомендация</div>
+      <div class="nav-links" style="margin-top:10px">
+        <a href="science.html" class="active">Наука</a>
+        <a href="references.html">Литература</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="roadmap.html">План</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="breadcrumb"><a href="index.html">DREAM</a> ▸ Наука и метод</div>
+
+  <div class="hero">
+    <div class="hero-label">▸ METHODOLOGY · MATH · VALIDATION · RESEARCH_ONLY</div>
+    <h2>Наука и метод</h2>
+    <p>Математическая архитектура DREAM: факторная модель риска, оценка ковариаций, VaR и ES, стресс-тесты, бэктест на реальных данных. Всё — из документов проекта, версия 0.2 от 22.11.2026.</p>
+  </div>
+
+  <!-- 1. ПОСТАНОВКА -->
+  <section>
+    <div class="card neon">
+      <h2>Постановка · Задача и аналог</h2>
+      <p class="lead">DREAM — самостоятельная математическая платформа оценки риска глобальных финансовых рынков и портфелей. По классу задач — аналог BlackRock Aladdin Risk, построенный исключительно на бесплатных данных с чистыми правами.</p>
+      <p>Охват: акции, облигации, валюты, сырьё, криптоактивы — сразу весь мир. Платформа сама проверяет свои прогнозы риска и обучается под контролем человека.</p>
+      <ul class="feat" style="margin-top:14px">
+        <li>Факторные экспозиции и вклад каждого фактора в риск портфеля</li>
+        <li>Прогноз волатильности, VaR, ES и вероятности просадки с доверительными интервалами</li>
+        <li>Стресс-тесты: исторические кризисы (2008, 2011, 2015, 2020, 2022) и гипотетические шоки</li>
+        <li>Публичный журнал прогнозов риска — каждый прогноз записан до исхода, промахи публикуются</li>
+        <li>Инструмент поддержки решений, не инвестиционный советник и не гарантия прогноза</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- 2. МЕТОД -->
+  <section>
+    <div class="card amber">
+      <h2>Метод · Факторная модель</h2>
+      <p class="lead">Ядро — линейная факторная модель доходностей. Ковариации оцениваются методом EWMA (RiskMetrics) с возможностью перехода к DCC-GARCH и режимным моделям.</p>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <h2>Ковариации</h2>
+        <p>EWMA с полураспадом h. Отдельно для волатильностей (короткий горизонт) и корреляций (длинный). При числе факторов K, сравнимом с T, применяется сжатие Ледуа–Вольфа.</p>
+      </div>
+      <div class="card">
+        <h2>VaR и ES</h2>
+        <p>Уровни: 95%, 99%, 99.5%. Горизонты: 1 и 10 дней. Распределения: нормальное (эталон), t Стьюдента df=5, исторический метод с фильтрацией, Монте-Карло с t-копулой.</p>
+      </div>
+      <div class="card">
+        <h2>Стресс-тесты</h2>
+        <p>Исторические: 2008, 2011, 2015, 2020, 2022 (ставки и сырьё), крах крипты 2022. Гипотетические: шок части факторов, остальные — условное ожидание по ковариациям кризисного режима.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- 3. МАТЕМАТИКА -->
+  <section>
+    <div class="card">
+      <h2>Математика · Ключевые формулы</h2>
+
+      <p style="color:var(--muted);font-size:12px;margin-bottom:16px">Источник: docs/03-math.md · версия 0.2 · 22.11.2026 · параметры не откалиброваны</p>
+
+      <p style="font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">▸ Факторная модель доходностей</p>
+      <div class="formula">
+        r<sub>i,t</sub> = Σ<sub>k</sub> β<sub>i,k,t</sub> · f<sub>k,t</sub> + ε<sub>i,t</sub>
+        <span class="cmt">// избыточная доходность бумаги i</span><br>
+        Cov(f<sub>t</sub>) = Σ<sub>f,t</sub> &nbsp;&nbsp; Var(ε<sub>i,t</sub>) = d<sub>i,t</sub>
+        <span class="cmt">// ковариации факторов и специфический риск</span>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px">β — экспозиции (по стране, отрасли, стилю для акций; по кривой и спреду для облигаций). f — наблюдаемые ряды или кросс-секционная регрессия.</p>
+
+      <p style="font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">▸ Риск портфеля</p>
+      <div class="formula">
+        σ²<sub>p</sub> = w<sup>T</sup> B Σ<sub>f</sub> B<sup>T</sup> w + w<sup>T</sup> D w
+        <span class="cmt">// факторный + специфический риск</span><br>
+        вклад фактора k = (B<sup>T</sup>w)<sub>k</sub> · (Σ<sub>f</sub> B<sup>T</sup>w)<sub>k</sub> / σ<sub>p</sub>
+        <span class="cmt">// сумма вкладов = σ<sub>p</sub>, проверяется тестом A2</span>
+      </div>
+
+      <p style="font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;margin-top:16px">▸ EWMA ковариации (RiskMetrics)</p>
+      <div class="formula">
+        Σ<sub>t</sub> = λ · Σ<sub>t−1</sub> + (1−λ) · r · r<sup>T</sup>
+        <span class="cmt">// λ = 0.94 (RiskMetrics), λ ∈ (0,1)</span>
+      </div>
+
+      <p style="font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;margin-top:16px">▸ VaR и ES</p>
+      <div class="formula">
+        VaR<sub>α</sub> = − (μ + σ · t<sub>df,α</sub>)
+        <span class="cmt">// параметрический, t-распределение df=5</span><br>
+        ES<sub>α</sub> = − μ − σ · f<sub>t</sub>(t<sub>df,α</sub>) / (1−α) · (df + t²<sub>df,α</sub>) / (df−1)
+        <span class="cmt">// ожидаемый дефицит</span>
+      </div>
+
+      <p style="font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;margin-top:16px">▸ Гипотетический стресс-тест</p>
+      <div class="formula">
+        E[f<sub>2</sub> | f<sub>1</sub> = Δ<sub>1</sub>] = Σ<sub>21</sub> Σ<sub>11</sub><sup>−1</sup> Δ<sub>1</sub>
+        <span class="cmt">// условное ожидание по ковариациям кризисного режима</span>
+      </div>
+
+      <p style="font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;margin-top:16px">▸ Цена из DEX (Uniswap V3)</p>
+      <div class="formula">
+        price = 10<sup>(d1−d0)</sup> / (sqrtPriceX96 / 2<sup>96</sup>)²
+        <span class="cmt">// on-chain, d0/d1 — decimals токенов</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- 4. ДАННЫЕ -->
+  <section>
+    <div class="card">
+      <h2>Данные · Только открытые источники</h2>
+      <p style="color:var(--muted);font-size:12px;margin-bottom:14px">Принцип D18: только бесплатные источники. Реестр S-001…S-035 — docs/registers/data-sources.md · проверка 07.12.2026.</p>
+      <table class="dtable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Источник</th><th>Класс</th><th>Статус</th><th>Лицензия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S-009</td>
+            <td>US Treasury yields</td>
+            <td>Облигации</td>
+            <td><span class="pill pill-neon">VERIFIED</span></td>
+            <td style="color:var(--muted);font-size:11px">Работа федерального правительства США · public domain</td>
+          </tr>
+          <tr>
+            <td>S-010</td>
+            <td>ECB Data Portal (EXR, YC)</td>
+            <td>FX, кривые</td>
+            <td><span class="pill pill-neon">VERIFIED</span></td>
+            <td style="color:var(--muted);font-size:11px">Бесплатное повторное использование, в т.ч. коммерческое</td>
+          </tr>
+          <tr>
+            <td>S-028</td>
+            <td>Fed H.10 FX rates</td>
+            <td>Валюты</td>
+            <td><span class="pill pill-neon">VERIFIED</span></td>
+            <td style="color:var(--muted);font-size:11px">Public domain · ~25 пар к USD с 1971 г.</td>
+          </tr>
+          <tr>
+            <td>S-015</td>
+            <td>EIA API v2</td>
+            <td>Сырьё (нефть, газ)</td>
+            <td><span class="pill pill-neon">VERIFIED</span></td>
+            <td style="color:var(--muted);font-size:11px">Public domain · WTI, Brent · бесплатный ключ</td>
+          </tr>
+          <tr>
+            <td>S-016</td>
+            <td>World Bank Pink Sheet</td>
+            <td>Сырьё (металлы, агро)</td>
+            <td><span class="pill pill-neon">VERIFIED</span></td>
+            <td style="color:var(--muted);font-size:11px">CC BY 4.0 · включая коммерческое использование</td>
+          </tr>
+          <tr>
+            <td>S-002</td>
+            <td>SEC EDGAR</td>
+            <td>Акции США (отчётность)</td>
+            <td><span class="pill pill-neon">VERIFIED</span></td>
+            <td style="color:var(--muted);font-size:11px">Бесплатно · User-Agent с контактом обязателен</td>
+          </tr>
+          <tr>
+            <td>S-007</td>
+            <td>GLEIF (LEI)</td>
+            <td>Справочник эмитентов</td>
+            <td><span class="pill pill-neon">VERIFIED</span></td>
+            <td style="color:var(--muted);font-size:11px">CC0</td>
+          </tr>
+          <tr>
+            <td>S-020</td>
+            <td>Блокчейн (публичный RPC)</td>
+            <td>On-chain крипто</td>
+            <td><span class="pill pill-cyan">CONDITIONAL</span></td>
+            <td style="color:var(--muted);font-size:11px">Транзакции публичны по природе · RPC-провайдер требует проверки</td>
+          </tr>
+          <tr>
+            <td>S-027</td>
+            <td>Alpha Vantage</td>
+            <td>Акции (цены)</td>
+            <td><span class="pill pill-amber">RESEARCH</span></td>
+            <td style="color:var(--muted);font-size:11px">Только личное использование без письменного соглашения</td>
+          </tr>
+          <tr>
+            <td>S-033</td>
+            <td>TradingView</td>
+            <td>—</td>
+            <td><span class="pill pill-red">REJECTED</span></td>
+            <td style="color:var(--muted);font-size:11px">Display-only; запрет non-display, моделей, продуктов</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- 5. ВАЛИДАЦИЯ -->
+  <section>
+    <div class="card amber">
+      <h2>Валидация · 21 тест · Реальный бэктест</h2>
+      <p class="lead">Первый реальный бэктест: US Treasury yields 2024–2026, 730 наблюдений. Тесты Купика (частота нарушений) и Кристофферсена (независимость нарушений).</p>
+      <table class="dtable" style="margin-top:14px">
+        <thead>
+          <tr><th>Метод</th><th>Нарушений</th><th>Ожидалось</th><th>Kupiec</th><th>Вывод</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--amber)">EWMA Normal (λ=0.94)</td>
+            <td style="color:var(--neon)">0</td>
+            <td style="color:var(--muted)">~4.8</td>
+            <td><span class="pill pill-amber">FAIL</span></td>
+            <td style="color:var(--muted);font-size:11px">Слишком консервативен — VaR завышен</td>
+          </tr>
+          <tr>
+            <td style="color:var(--amber)">Historical VaR</td>
+            <td style="color:var(--red)">18</td>
+            <td style="color:var(--muted)">~4.8</td>
+            <td><span class="pill pill-red">FAIL</span></td>
+            <td style="color:var(--muted);font-size:11px">Нарушения кластеризованы — тест Кристофферсена</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan)">t-VaR (df=5)</td>
+            <td style="color:var(--muted)">— (след. шаг)</td>
+            <td style="color:var(--muted)">~4.8</td>
+            <td><span class="pill pill-cyan">NEXT</span></td>
+            <td style="color:var(--muted);font-size:11px">Тяжёлые хвосты — приоритет этапа 3</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Метрики фиксировались до теста: QLIKE и MSE для волатильности; Купик и Кристофферсен для VaR; Ачерби–Секели для ES. Эталоны: RiskMetrics/EWMA, GARCH(1,1), историческая волатильность за 1 год. Отрицательный результат публикуется так же, как положительный.</p>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- 6. ЧЕСТНОСТЬ -->
+  <section>
+    <div class="grid g2">
+      <div class="card red">
+        <h2>Статус · RESEARCH_ONLY</h2>
+        <p>Ни одна модель не допущена к применению. <strong style="color:var(--red)">admission=false</strong> по всем этапам 0–3.</p>
+        <p>Коммерческое применение — после завершения этапа 3 и прохождения протокола «превзойти» (коммит до расчёта, открытые эталоны, независимый отчёт).</p>
+        <p class="note">Платформа — инструмент поддержки решений, не инвестиционный советник.</p>
+      </div>
+      <div class="card">
+        <h2>Ограничения</h2>
+        <ul class="feat">
+          <li>Ошибка выживших: делистинговые бумаги включаются в выборку «на дату T»</li>
+          <li>Утечка будущего: все преобразования — только внутри обучающего окна</li>
+          <li>Несинхронность часовых поясов: поправка Ньюи–Уэст или недельные доходности</li>
+          <li>Вырожденность Σ<sub>f</sub>: сжатие Ледуа–Вольфа при K ≈ T</li>
+          <li>Пропуски: метод заполнения записывается в отчёт — тихое заполнение запрещено</li>
+          <li>Множественность проверок: контроль FDR при автоматическом поиске факторов</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="warn-banner">⚠ RESEARCH_ONLY — ни одна модель не допущена к применению · admission=false ⚠</div>
+
+  <div class="foot">
+    <p>DREAM · Dynamic Risk Evaluation and Adaptive Modeling · <a href="index.html">Главная</a> · <a href="references.html">Литература</a> · <a href="commercial.html">Коммерция</a> · <a href="roadmap.html">План</a> · <a href="scenarios/">Сценарии</a></p>
+    <p>RESEARCH_ONLY — не является инвестиционной рекомендацией · Декабрь 2026</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var tickers=[
+    {sym:"ETH",val:"$1 457",chg:"+2.14%",up:true},
+    {sym:"BTC",val:"$47 280",chg:"+0.83%",up:true},
+    {sym:"GOLD",val:"$2 648",chg:"-0.31%",up:false},
+    {sym:"WTI",val:"$74.12",chg:"-1.07%",up:false},
+    {sym:"BRENT",val:"$78.44",chg:"-0.92%",up:false},
+    {sym:"EUR/USD",val:"1.0548",chg:"+0.18%",up:true},
+    {sym:"USD/JPY",val:"149.63",chg:"+0.42%",up:true},
+    {sym:"10Y UST",val:"4.38%",chg:"+3bp",up:false},
+    {sym:"VIX",val:"16.4",chg:"-0.8",up:false},
+    {sym:"SPX",val:"5 892",chg:"+0.27%",up:true},
+  ];
+  function buildTicker(){
+    return tickers.map(function(t){
+      var c=t.up?"up":"dn",a=t.up?"▲":"▼";
+      return'<span class="ticker-item"><span class="sym">'+t.sym+'</span><span class="val">'+t.val+'</span><span class="'+c+'"> '+a+' '+t.chg+'</span></span><span class="ticker-sep">|</span>';
+    }).join("");
+  }
+  var h=buildTicker();
+  document.getElementById("ticker-track").innerHTML=h+h;
+})();
+</script>
+</body>
+</html>

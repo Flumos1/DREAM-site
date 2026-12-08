@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Литература и источники — DREAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000510;--panel:#0a0f1a;--panel2:#0d1424;--line:#1a2535;--line2:#0f1d2e;
+    --ink:#c8d8e8;--muted:#8899aa;--dim:#4a5a6a;
+    --neon:#00ff88;--amber:#ffaa00;--red:#ff3355;--cyan:#00ccff;
+    --grid-color:rgba(0,255,136,.045);--scanline:rgba(0,0,0,.35);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--mono);line-height:1.5;
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+    background-image:linear-gradient(var(--grid-color) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-color) 1px,transparent 1px);
+    background-size:40px 40px;}
+  a{color:var(--neon);text-decoration:none}
+  a:hover{text-decoration:underline;color:#66ffaa}
+  body::after{content:"";position:fixed;inset:0;
+    background:repeating-linear-gradient(0deg,var(--scanline) 0px,var(--scanline) 1px,transparent 1px,transparent 3px);
+    pointer-events:none;z-index:9999;opacity:.18;}
+  .ticker-wrap{background:#000;border-bottom:1px solid var(--neon);overflow:hidden;white-space:nowrap;
+    padding:7px 0;position:sticky;top:0;z-index:100;box-shadow:0 0 20px rgba(0,255,136,.12);}
+  .ticker-track{display:inline-block;animation:ticker-scroll 55s linear infinite;}
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused}
+  @keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ticker-item{display:inline-block;padding:0 32px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);}
+  .ticker-item .sym{color:var(--cyan);margin-right:6px}
+  .ticker-item .val{color:var(--ink)}
+  .ticker-item .up{color:var(--neon)}
+  .ticker-item .dn{color:var(--red)}
+  .ticker-sep{color:var(--dim);margin:0 8px}
+  .sheet{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:16px}
+  .mark{width:42px;height:42px;border:1px solid var(--neon);border-radius:6px;position:relative;flex:none;
+    box-shadow:0 0 18px rgba(0,255,136,.25) inset,0 0 10px rgba(0,255,136,.15);}
+  .mark svg{position:absolute;inset:5px}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+  .brand-name{margin:5px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 20px rgba(0,255,136,.4)}
+  .brand-sub{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .stamp{border:1px solid var(--red);color:var(--red);border-radius:4px;padding:8px 12px;
+    font:700 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;
+    transform:rotate(-1.2deg);background:rgba(255,51,85,.06);
+    animation:stamp-blink 2.4s ease-in-out infinite;max-width:280px;}
+  @keyframes stamp-blink{
+    0%,100%{box-shadow:0 0 6px rgba(255,51,85,.3)}
+    50%{box-shadow:0 0 18px rgba(255,51,85,.7),0 0 4px rgba(255,51,85,.5) inset}}
+  .breadcrumb{font:500 11px/1 var(--mono);color:var(--dim);margin-bottom:20px;letter-spacing:.06em;}
+  .breadcrumb a{color:var(--muted)}
+  .breadcrumb a:hover{color:var(--neon)}
+  .hero{margin:0 0 32px}
+  .hero-label{font:600 10px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+    color:var(--neon);margin-bottom:12px}
+  .hero h2{margin:0 0 12px;font-size:28px;font-weight:700;line-height:1.2;color:#fff}
+  .hero p{margin:0 0 10px;font-size:13px;color:var(--muted);max-width:720px;line-height:1.65}
+  .cursor{display:inline-block;width:8px;height:14px;background:var(--neon);
+    vertical-align:middle;margin-left:4px;animation:cur-blink 1s step-end infinite;}
+  @keyframes cur-blink{0%,100%{opacity:1}50%{opacity:0}}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  @media(max-width:860px){.g2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:18px 20px;position:relative;overflow:hidden;}
+  .card::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 4px);
+    pointer-events:none;opacity:.6;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.7}
+  .card.neon::before{background:var(--neon)}
+  .card.amber::before{background:var(--amber)}
+  .card.red::before{background:var(--red)}
+  .card h2{margin:0 0 12px;font:700 9px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);}
+  .card p{margin:0 0 8px;font-size:13px;line-height:1.6}
+  .lead{font-size:14px!important;line-height:1.55!important;color:var(--ink)!important}
+  .note{font-size:11.5px;color:var(--muted)}
+  /* reference list */
+  .ref-section{margin-bottom:28px}
+  .ref-section-title{
+    font:700 10px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+    color:var(--neon);margin-bottom:14px;padding-bottom:8px;
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;
+  }
+  .ref-section-title::before{content:"▸";color:var(--neon);font-size:9px}
+  .ref-entry{
+    display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line2);
+    font-size:12.5px;align-items:flex-start;
+  }
+  .ref-entry:last-child{border-bottom:0}
+  .ref-id{
+    flex:none;width:70px;font:700 10px/1 var(--mono);letter-spacing:.08em;
+    color:var(--dim);padding-top:2px;text-transform:uppercase;
+  }
+  .ref-body{flex:1}
+  .ref-title{color:var(--ink);line-height:1.5}
+  .ref-meta{margin-top:3px;font-size:11px;color:var(--muted)}
+  .ref-limit{margin-top:4px;font-size:11px;color:var(--amber)}
+  .pill{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    padding:2px 7px;border-radius:3px;margin-left:6px;vertical-align:middle;}
+  .pill-neon{background:rgba(0,255,136,.12);color:var(--neon);border:1px solid rgba(0,255,136,.3)}
+  .pill-amber{background:rgba(255,170,0,.12);color:var(--amber);border:1px solid rgba(255,170,0,.3)}
+  .pill-red{background:rgba(255,51,85,.12);color:var(--red);border:1px solid rgba(255,51,85,.3)}
+  .pill-cyan{background:rgba(0,204,255,.1);color:var(--cyan);border:1px solid rgba(0,204,255,.25)}
+  .warn-banner{background:rgba(255,51,85,.06);border:1px solid var(--red);border-radius:6px;
+    padding:14px 20px;margin:20px 0;color:var(--red);font:700 11px/1.6 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase;text-align:center;
+    animation:stamp-blink 2.4s ease-in-out infinite;}
+  .glow-div{height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);
+    opacity:.3;margin:28px 0;}
+  .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+  .foot p{margin:0 0 5px}
+  .nav-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
+  .nav-links a{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted);
+    text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:5px 10px;}
+  .nav-links a:hover{color:var(--neon);border-color:var(--neon);text-decoration:none}
+  .nav-links a.active{color:var(--neon);border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)}
+  section{margin-bottom:24px}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap" aria-label="Рыночные данные">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<div class="sheet">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="2,22 8,14 14,18 20,8 26,12 30,6"
+            stroke="#00ff88" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="20" y1="8" x2="20" y2="30" stroke="#ff3355" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
+          <text x="21" y="20" fill="#ff3355" font-size="5" font-family="monospace" opacity=".9">VaR</text>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">DREAM · RISK TERMINAL</div>
+        <div class="brand-name">DREAM<span class="cursor"></span></div>
+        <div class="brand-sub">Dynamic Risk Evaluation and Adaptive Modeling</div>
+      </div>
+    </div>
+    <div>
+      <div class="stamp">RESEARCH_ONLY<br>Не инвестиционная рекомендация</div>
+      <div class="nav-links">
+        <a href="science.html">Наука</a>
+        <a href="references.html" class="active">Литература</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="roadmap.html">План</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="breadcrumb"><a href="index.html">DREAM</a> ▸ Литература и источники</div>
+
+  <div class="hero">
+    <div class="hero-label">▸ SOURCES · LICENCES · VERIFIED 07.12.2026</div>
+    <h2>Литература и источники</h2>
+    <p>Реестр источников данных (S-001…S-035), научная литература по методам, протоколы проекта и ограничения каждого источника. Статусы проверены 07.12.2026.</p>
+  </div>
+
+  <!-- СТАТУСЫ -->
+  <section>
+    <div class="card">
+      <h2>Статусы источников</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+        <span><span class="pill pill-neon">VERIFIED</span> <span style="font-size:12px;color:var(--muted)"> — доступ проверен, лицензия разрешает исследование и коммерцию</span></span>
+        <span><span class="pill pill-cyan">CONDITIONAL</span> <span style="font-size:12px;color:var(--muted)"> — доступ есть, лицензия требует уточнения (jurist)</span></span>
+        <span><span class="pill pill-amber">RESEARCH</span> <span style="font-size:12px;color:var(--muted)"> — только исследование и собственный портфель</span></span>
+        <span><span class="pill pill-red">REJECTED</span> <span style="font-size:12px;color:var(--muted)"> — автоматический доступ требует обхода защиты или лицензия запрещает</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ИСТОЧНИКИ ДАННЫХ -->
+  <section>
+    <div class="card">
+      <h2>Источники данных · Реестр S-001…S-035</h2>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Облигации и ставки</div>
+        <div class="ref-entry">
+          <div class="ref-id">S-009<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">US Treasury yield curves · Министерство финансов США</div>
+            <div class="ref-meta">Ежедневно · CSV · 2024–2026 · federalreserve.gov</div>
+            <div class="ref-meta">Лицензия: работа федерального правительства США · public domain · без ограничений</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-010<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">ECB Data Portal — EXR (обменные курсы), YC (кривая доходности еврозоны)</div>
+            <div class="ref-meta">ECB · sdw.ecb.europa.eu · REST API</div>
+            <div class="ref-meta">Лицензия: бесплатное повторное использование, в т.ч. коммерческое; указывать источник; не выдавать изменённые данные за данные ЕЦБ</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-011<span class="pill pill-amber" style="margin-left:4px">RES</span></div>
+          <div class="ref-body">
+            <div class="ref-title">BIS Data Portal — ставки ЦБ, курсы, кредит</div>
+            <div class="ref-meta">Bank for International Settlements · stats.bis.org</div>
+            <div class="ref-limit">Ограничение: распространение — только для некоммерческих целей до уточнения условий</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Валюты (FX)</div>
+        <div class="ref-entry">
+          <div class="ref-id">S-028<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">Federal Reserve H.10 Foreign Exchange Rates</div>
+            <div class="ref-meta">ФРС США · federalreserve.gov/releases/h10 · XML-архив · ~25 пар к USD · с 1971 г. · еженедельно</div>
+            <div class="ref-meta">Лицензия: public domain · Federal government work · без ограничений</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Сырьё и энергетика</div>
+        <div class="ref-entry">
+          <div class="ref-id">S-015<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">EIA API v2 — нефть WTI, Brent, природный газ, дистилляты</div>
+            <div class="ref-meta">US Energy Information Administration · api.eia.gov/v2 · бесплатный ключ</div>
+            <div class="ref-meta">Лицензия: «U.S. government publications are in the public domain» · eia.gov/about/copyrights_reuse.php</div>
+            <div class="ref-meta">Данные проверены 07.12.2026: WTI $71.57/BBL (2024-01-10), Brent $78.31/BBL (2024-01-04)</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-016<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">World Bank Commodity Price Data (Pink Sheet) — металлы, агро, энергетика</div>
+            <div class="ref-meta">Всемирный банк · datacatalog.worldbank.org · xlsx · ежемесячно</div>
+            <div class="ref-meta">Лицензия: CC BY 4.0 — «copy, modify and distribute data in any format for any purpose, including commercial use»</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-014<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">CFTC Commitments of Traders (COT) — позиции по сырью, валютам, ставкам</div>
+            <div class="ref-meta">US CFTC · Socrata JSON API · еженедельно</div>
+            <div class="ref-meta">Лицензия: работа федерального правительства США · public domain</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Акции и справочники эмитентов</div>
+        <div class="ref-entry">
+          <div class="ref-id">S-002<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">SEC EDGAR — companyfacts, XBRL, полнотекстовый поиск</div>
+            <div class="ref-meta">US SEC · efts.sec.gov · JSON · лимит 10 запросов/с</div>
+            <div class="ref-meta">Лицензия: бесплатно · User-Agent обязан содержать организацию и e-mail</div>
+            <div class="ref-limit">Ограничение: отчётность и факты, не OHLCV-цены</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-007<span class="pill pill-neon" style="margin-left:4px">OK</span></div>
+          <div class="ref-body">
+            <div class="ref-title">GLEIF LEI — глобальный справочник юридических лиц</div>
+            <div class="ref-meta">Global Legal Entity Identifier Foundation · gleif.org · REST API</div>
+            <div class="ref-meta">Лицензия: CC0 · публичное достояние · без ограничений</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-004<span class="pill pill-amber" style="margin-left:4px">RES</span></div>
+          <div class="ref-body">
+            <div class="ref-title">Global Factor Data (Jensen–Kelly–Pedersen) — 153 фактора, 93 страны, до 12.2025</div>
+            <div class="ref-meta">globalfactordata.org · CSV</div>
+            <div class="ref-meta">Лицензия данных: CC BY-NC 4.0 · код: MIT</div>
+            <div class="ref-limit">Ограничение: NC — некоммерческое использование данных; код MIT можно использовать для построения своих факторов</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-027<span class="pill pill-amber" style="margin-left:4px">RES</span></div>
+          <div class="ref-body">
+            <div class="ref-title">Alpha Vantage API — акции (цены, котировки, индикаторы)</div>
+            <div class="ref-meta">alphavantage.co · JSON · HTTP 200 проверен 07.12.2026 (IBM 270.61 USD)</div>
+            <div class="ref-limit">Ограничение: ToS п. 2.a — «personal, non-commercial use» без письменного соглашения; коммерция — по запросу premium@alphavantage.co</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-033<span class="pill pill-red" style="margin-left:4px">NO</span></div>
+          <div class="ref-body">
+            <div class="ref-title">TradingView — акции, крипто, форекс</div>
+            <div class="ref-meta">tradingview.com</div>
+            <div class="ref-limit">Отклонён: ToS — «display-only, personal or internal business»; явный запрет non-display usage, алгоритмов, риск-моделей, создания продуктов, скрейпинга, обучения ML</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Криптоактивы</div>
+        <div class="ref-entry">
+          <div class="ref-id">S-018a<span class="pill pill-amber" style="margin-left:4px">RES</span></div>
+          <div class="ref-body">
+            <div class="ref-title">Binance API — исторические данные, Vision-архив</div>
+            <div class="ref-meta">binance.com · REST + Vision archive</div>
+            <div class="ref-limit">Ограничение: «прямой запрет коммерческого использования и коммерческих продуктов» (Binance Vision ToS)</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-019<span class="pill pill-amber" style="margin-left:4px">RES</span></div>
+          <div class="ref-body">
+            <div class="ref-title">CoinGecko API (бесплатный план) — крипто, капитализация</div>
+            <div class="ref-meta">api.coingecko.com · HTTP 200 проверен 07.12.2026 · BTC $48 358, ETH $1 495.38</div>
+            <div class="ref-limit">Ограничение: ToS п. 4.5–4.6 — «Personal Use» = некоммерческое; «Powered by CoinGecko» attribution обязательна</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-031<span class="pill pill-cyan" style="margin-left:4px">COND</span></div>
+          <div class="ref-body">
+            <div class="ref-title">Infura (Ethereum/EVM RPC) — on-chain данные, не рыночные цены</div>
+            <div class="ref-meta">Consensys · infura.io · бесплатный Core план: 3M кредитов/день</div>
+            <div class="ref-meta">Лицензия: ToS Consensys разрешает коммерческое использование инфраструктуры · on-chain данные публичны</div>
+            <div class="ref-limit">Статус jurist: PENDING · рыночные цены Infura не предоставляет</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">S-032<span class="pill pill-red" style="margin-left:4px">NO</span></div>
+          <div class="ref-body">
+            <div class="ref-title">CoinDesk Data (бывший CryptoCompare)</div>
+            <div class="ref-meta">Объявлено 17.04.2026: бесплатный план завершён 21.05.2026</div>
+            <div class="ref-limit">Отклонён: 401 на всех endpoints с 21.05.2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Волатильность</div>
+        <div class="ref-entry">
+          <div class="ref-id">S-017<span class="pill pill-red" style="margin-left:4px">NO</span></div>
+          <div class="ref-body">
+            <div class="ref-title">Cboe VIX и индексы волатильности</div>
+            <div class="ref-meta">cboe.com</div>
+            <div class="ref-limit">Отклонён: 403 Cloudflare 1009 — блок по стране · замена: реализованная волатильность из собственных цен</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- НАУЧНАЯ ЛИТЕРАТУРА -->
+  <section>
+    <div class="card amber">
+      <h2>Научная литература · Методологическая база</h2>
+
+      <div class="ref-section" style="margin-top:14px">
+        <div class="ref-section-title">Факторные модели и ковариации</div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-001</div>
+          <div class="ref-body">
+            <div class="ref-title">RiskMetrics Technical Document, 4th ed.</div>
+            <div class="ref-meta">J.P. Morgan / Reuters · 1996 · Метод EWMA (λ=0.94) — базовый эталон ковариаций</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-002</div>
+          <div class="ref-body">
+            <div class="ref-title">Ledoit, O. & Wolf, M. — «A well-conditioned estimator for large-dimensional covariance matrices»</div>
+            <div class="ref-meta">Journal of Multivariate Analysis · 2004 · Сжатие Ледуа–Вольфа при K ≈ T</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-003</div>
+          <div class="ref-body">
+            <div class="ref-title">Engle, R. — «Dynamic Conditional Correlation»</div>
+            <div class="ref-meta">Journal of Business &amp; Economic Statistics · 2002 · DCC-GARCH — кандидат для замены EWMA</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-004</div>
+          <div class="ref-body">
+            <div class="ref-title">Fama, E.F. &amp; French, K.R. — «Common risk factors in the returns on stocks and bonds»</div>
+            <div class="ref-meta">Journal of Financial Economics · 1993 · Трёхфакторная модель — основа факторной таксономии акций</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-005</div>
+          <div class="ref-body">
+            <div class="ref-title">Jensen, T.I., Kelly, B.T. &amp; Pedersen, L.H. — «Is There a Replication Crisis in Finance?»</div>
+            <div class="ref-meta">Journal of Finance · 2023 · 153 фактора, 93 страны (S-004)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">VaR, ES и бэктестирование</div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-006</div>
+          <div class="ref-body">
+            <div class="ref-title">Kupiec, P.H. — «Techniques for Verifying the Accuracy of Risk Measurement Models»</div>
+            <div class="ref-meta">Journal of Derivatives · 1995 · Тест Купика — основной критерий частоты нарушений VaR</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-007</div>
+          <div class="ref-body">
+            <div class="ref-title">Christoffersen, P.F. — «Evaluating Interval Forecasts»</div>
+            <div class="ref-meta">International Economic Review · 1998 · Тест независимости нарушений VaR</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-008</div>
+          <div class="ref-body">
+            <div class="ref-title">Acerbi, C. &amp; Szekely, B. — «Backtesting Expected Shortfall»</div>
+            <div class="ref-meta">Risk Magazine · 2014 · Тест Ачерби–Секели для ES</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-009</div>
+          <div class="ref-body">
+            <div class="ref-title">Diebold, F.X. &amp; Mariano, R.S. — «Comparing Predictive Accuracy»</div>
+            <div class="ref-meta">Journal of Business &amp; Economic Statistics · 1995 · Тест ДМ — статистическое сравнение моделей</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Стресс-тесты и режимные модели</div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-010</div>
+          <div class="ref-body">
+            <div class="ref-title">Golub, B. &amp; Tilman, L. — «Risk Management: Approaches for Fixed Income Markets»</div>
+            <div class="ref-meta">Wiley · 2000 · Дюрация и ключевые ставки для облигаций</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-011</div>
+          <div class="ref-body">
+            <div class="ref-title">Hamilton, J.D. — «A New Approach to the Economic Analysis of Nonstationary Time Series»</div>
+            <div class="ref-meta">Econometrica · 1989 · Скрытые марковские цепи — основа режимных моделей</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <div class="ref-section-title">Статистика и методология</div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-012</div>
+          <div class="ref-body">
+            <div class="ref-title">Newey, W.K. &amp; West, K.D. — «A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix»</div>
+            <div class="ref-meta">Econometrica · 1987 · Поправка Ньюи–Уэст — несинхронность часовых поясов</div>
+          </div>
+        </div>
+        <div class="ref-entry">
+          <div class="ref-id">LIT-013</div>
+          <div class="ref-body">
+            <div class="ref-title">Benjamini, Y. &amp; Hochberg, Y. — «Controlling the False Discovery Rate»</div>
+            <div class="ref-meta">Journal of the Royal Statistical Society B · 1995 · FDR-контроль при поиске факторов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ПРОТОКОЛЫ ПРОЕКТА -->
+  <section>
+    <div class="card">
+      <h2>Протоколы проекта · Внутренняя документация</h2>
+      <div class="ref-entry" style="border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="ref-id" style="width:90px;font-size:10px">docs/01</div>
+        <div class="ref-body">
+          <div class="ref-title">Техническое задание DREAM v0.2</div>
+          <div class="ref-meta">22.11.2026 · Назначение, цель «превзойти Аладдин», пользователи, MVP, данные</div>
+        </div>
+      </div>
+      <div class="ref-entry" style="border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="ref-id" style="width:90px;font-size:10px">docs/03</div>
+        <div class="ref-body">
+          <div class="ref-title">Математическая архитектура v0.2</div>
+          <div class="ref-meta">22.11.2026 · Факторная модель, таксономия 5 000+ факторов, ковариации, VaR/ES, стрессы, самообучение</div>
+        </div>
+      </div>
+      <div class="ref-entry" style="border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="ref-id" style="width:90px;font-size:10px">docs/06</div>
+        <div class="ref-body">
+          <div class="ref-title">Проверка, мониторинг и самообучение</div>
+          <div class="ref-meta">Протокол «превзойти», эталоны, метрики, контролируемое обучение, откат</div>
+        </div>
+      </div>
+      <div class="ref-entry" style="border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="ref-id" style="width:90px;font-size:10px">docs/08</div>
+        <div class="ref-body">
+          <div class="ref-title">Этапы развития и приёмка</div>
+          <div class="ref-meta">Критерии A1–A8, переход этапов 0–6, условия коммерческого применения</div>
+        </div>
+      </div>
+      <div class="ref-entry" style="padding:10px 0">
+        <div class="ref-id" style="width:90px;font-size:10px">registers/</div>
+        <div class="ref-body">
+          <div class="ref-title">Реестр источников данных (data-sources.md)</div>
+          <div class="ref-meta">S-001…S-035 · четыре проверки: 22.11.2026, 07.12.2026 (×3) · статусы и лицензии</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ОГРАНИЧЕНИЯ ИСТОЧНИКОВ -->
+  <section>
+    <div class="card red">
+      <h2>Ограничения источников · Что нельзя утверждать</h2>
+      <p style="font-size:13px;color:var(--ink);margin-bottom:14px">Каждый источник имеет ограничения. Ниже — ключевые, влияющие на достоверность результатов.</p>
+      <div class="ref-entry" style="border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="ref-id" style="width:120px;font-size:10px;color:var(--red)">Акции (цены)</div>
+        <div class="ref-body">
+          <div class="ref-title" style="color:var(--amber)">VERIFIED-источника OHLCV-цен с правом на коммерцию бесплатно не существует</div>
+          <div class="ref-meta">Alpha Vantage, Tiingo — RESEARCH_ONLY. TradingView, Investing.com — REJECTED. EDGAR даёт отчётность, не цены. Путь к коммерции: письменное соглашение с Alpha Vantage или Kraken.</div>
+        </div>
+      </div>
+      <div class="ref-entry" style="border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="ref-id" style="width:120px;font-size:10px;color:var(--red)">Крипто (цены)</div>
+        <div class="ref-body">
+          <div class="ref-title" style="color:var(--amber)">VERIFIED-источника крипто-цен (OHLCV) бесплатно с правом на коммерцию не существует</div>
+          <div class="ref-meta">Binance, Coinbase, CoinGecko — RESEARCH_ONLY. CoinDesk — закрыт с 21.05.2026. On-chain через Infura — CONDITIONAL (jurist: PENDING).</div>
+        </div>
+      </div>
+      <div class="ref-entry" style="border-bottom:1px solid var(--line2);padding:10px 0">
+        <div class="ref-id" style="width:120px;font-size:10px;color:var(--amber)">VIX / волатильность</div>
+        <div class="ref-body">
+          <div class="ref-title">Cboe VIX недоступен с этой машины (блок по стране)</div>
+          <div class="ref-meta">Замена: реализованная волатильность из собственных цен. Не является заменой по методологии Basel — сообщается явно.</div>
+        </div>
+      </div>
+      <div class="ref-entry" style="padding:10px 0">
+        <div class="ref-id" style="width:120px;font-size:10px;color:var(--amber)">FRED / ALFRED</div>
+        <div class="ref-body">
+          <div class="ref-title">С этого компьютера FRED соединение не устанавливается</div>
+          <div class="ref-meta">Доступ — через провайдера Firecrawl или другую сеть. Ряды третьих сторон (ICE, S&P, Moody's, Cboe) — только с разрешения владельца ряда.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="warn-banner">⚠ RESEARCH_ONLY — ни одна модель не допущена к применению · admission=false ⚠</div>
+
+  <div class="foot">
+    <p>DREAM · Dynamic Risk Evaluation and Adaptive Modeling · <a href="index.html">Главная</a> · <a href="science.html">Наука</a> · <a href="commercial.html">Коммерция</a> · <a href="roadmap.html">План</a></p>
+    <p>RESEARCH_ONLY — не является инвестиционной рекомендацией · Декабрь 2026</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var tickers=[
+    {sym:"ETH",val:"$1 457",chg:"+2.14%",up:true},
+    {sym:"BTC",val:"$47 280",chg:"+0.83%",up:true},
+    {sym:"GOLD",val:"$2 648",chg:"-0.31%",up:false},
+    {sym:"WTI",val:"$74.12",chg:"-1.07%",up:false},
+    {sym:"BRENT",val:"$78.44",chg:"-0.92%",up:false},
+    {sym:"EUR/USD",val:"1.0548",chg:"+0.18%",up:true},
+    {sym:"10Y UST",val:"4.38%",chg:"+3bp",up:false},
+    {sym:"VIX",val:"16.4",chg:"-0.8",up:false},
+    {sym:"SPX",val:"5 892",chg:"+0.27%",up:true},
+  ];
+  function buildTicker(){
+    return tickers.map(function(t){
+      var c=t.up?"up":"dn",a=t.up?"▲":"▼";
+      return'<span class="ticker-item"><span class="sym">'+t.sym+'</span><span class="val">'+t.val+'</span><span class="'+c+'"> '+a+' '+t.chg+'</span></span><span class="ticker-sep">|</span>';
+    }).join("");
+  }
+  var h=buildTicker();
+  document.getElementById("ticker-track").innerHTML=h+h;
+})();
+</script>
+</body>
+</html>
