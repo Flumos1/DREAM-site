@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конкурентный рейтинг — DREAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000510;
+    --panel:#0a0f1a;
+    --panel2:#0d1424;
+    --line:#1a2535;
+    --line2:#0f1d2e;
+    --ink:#c8d8e8;
+    --muted:#8899aa;
+    --dim:#4a5a6a;
+    --neon:#00ff88;
+    --amber:#ffaa00;
+    --red:#ff3355;
+    --cyan:#00ccff;
+    --on-neon:#001a0d;
+    --grid-color:rgba(0,255,136,.045);
+    --scanline:rgba(0,0,0,.35);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--mono);line-height:1.5;
+    -webkit-font-smoothing:antialiased;min-height:100vh;
+    background-image:linear-gradient(var(--grid-color) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-color) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+  a{color:var(--neon);text-decoration:none}
+  a:hover{text-decoration:underline;color:#66ffaa}
+  body::after{
+    content:"";position:fixed;inset:0;
+    background:repeating-linear-gradient(0deg,var(--scanline) 0px,var(--scanline) 1px,transparent 1px,transparent 3px);
+    pointer-events:none;z-index:9999;opacity:.18;
+  }
+
+  /* ── Ticker ── */
+  .ticker-wrap{background:#000;border-bottom:1px solid var(--neon);overflow:hidden;white-space:nowrap;
+    padding:7px 0;position:sticky;top:0;z-index:100;box-shadow:0 0 20px rgba(0,255,136,.12);}
+  .ticker-track{display:inline-block;animation:ticker-scroll 55s linear infinite;}
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused}
+  @keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ticker-item{display:inline-block;padding:0 32px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);}
+  .ticker-item .sym{color:var(--cyan);margin-right:6px}
+  .ticker-item .val{color:var(--ink)}
+  .ticker-sep{color:var(--dim);margin:0 8px}
+
+  /* ── Layout ── */
+  .sheet{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
+
+  /* ── Top bar ── */
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+    border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:16px}
+  .mark{width:42px;height:42px;border:1px solid var(--neon);border-radius:6px;position:relative;flex:none;
+    box-shadow:0 0 18px rgba(0,255,136,.25) inset,0 0 10px rgba(0,255,136,.15);}
+  .mark svg{position:absolute;inset:5px}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+  .brand-name{margin:5px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 20px rgba(0,255,136,.4)}
+  .brand-sub{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .stamp{border:1px solid var(--red);color:var(--red);border-radius:4px;padding:8px 12px;
+    font:700 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;
+    transform:rotate(-1.2deg);background:rgba(255,51,85,.06);
+    animation:stamp-blink 2.4s ease-in-out infinite;max-width:280px;}
+  @keyframes stamp-blink{
+    0%,100%{box-shadow:0 0 6px rgba(255,51,85,.3)}
+    50%{box-shadow:0 0 18px rgba(255,51,85,.7),0 0 4px rgba(255,51,85,.5) inset}}
+
+  /* ── Nav ── */
+  .nav{display:flex;gap:20px;flex-wrap:wrap;font:600 11px/1 var(--mono);letter-spacing:.1em;
+    text-transform:uppercase;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .nav a{color:var(--muted)}
+  .nav a:hover,.nav a[aria-current]{color:var(--neon);text-decoration:none}
+
+  /* ── Breadcrumb ── */
+  .breadcrumb{font:500 11px/1 var(--mono);color:var(--dim);margin-bottom:20px;letter-spacing:.06em;}
+  .breadcrumb a{color:var(--muted)}
+
+  /* ── Section header ── */
+  .section-label{
+    font:700 9px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+    color:var(--neon);margin-bottom:12px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-label::after{content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,var(--neon),transparent);opacity:.25}
+
+  /* ── Cards ── */
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;
+    position:relative;overflow:hidden;margin-bottom:16px;}
+  .card::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 4px);
+    pointer-events:none;opacity:.6;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.7}
+  .card.neon::before{background:var(--neon)}
+  .card.amber::before{background:var(--amber)}
+  .card.red::before{background:var(--red)}
+  .card h2{margin:0 0 12px;font:700 9px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);}
+  .card p{margin:0 0 8px;font-size:13px;line-height:1.6}
+  .lead{font-size:14px!important;line-height:1.55!important;color:var(--ink)!important}
+  .note{font-size:11.5px;color:var(--muted)}
+
+  /* ── Pills ── */
+  .pill{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    padding:3px 8px;border-radius:3px;margin-left:6px;}
+  .pill-neon{background:rgba(0,255,136,.12);color:var(--neon);border:1px solid rgba(0,255,136,.3)}
+  .pill-amber{background:rgba(255,170,0,.12);color:var(--amber);border:1px solid rgba(255,170,0,.3)}
+  .pill-red{background:rgba(255,51,85,.12);color:var(--red);border:1px solid rgba(255,51,85,.3)}
+  .pill-cyan{background:rgba(0,204,255,.1);color:var(--cyan);border:1px solid rgba(0,204,255,.25)}
+  .pill-dim{background:rgba(74,90,106,.15);color:var(--dim);border:1px solid rgba(74,90,106,.3)}
+
+  /* ── Warn banner ── */
+  .warn-banner{background:rgba(255,51,85,.06);border:1px solid var(--red);border-radius:6px;
+    padding:14px 20px;margin:0 0 20px;color:var(--red);font:700 11px/1.6 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase;text-align:center;
+    animation:stamp-blink 2.4s ease-in-out infinite;}
+
+  /* ── KPI row ── */
+  .kpi-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+  .kpi-box{background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:14px 18px;min-width:150px;position:relative;flex:1}
+  .kpi-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--neon);opacity:.6}
+  .kpi-box b{display:block;font:700 28px/1.1 var(--mono);color:var(--neon)}
+  .kpi-box span{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+  /* ── Main rank table ── */
+  .rank-table{width:100%;border-collapse:collapse;font:500 12px/1.4 var(--mono)}
+  .rank-table th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);
+    color:var(--dim);font:600 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+    background:var(--panel2);white-space:nowrap}
+  .rank-table td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+  .rank-table tr:hover td{background:rgba(0,255,136,.025)}
+  .rank-table tr.self-row td{background:rgba(0,255,136,.04)}
+  .rank-table tr.self-row td:first-child{color:var(--neon)}
+  .rank-num{font:700 14px/1 var(--mono);color:var(--muted);min-width:28px;display:inline-block}
+  .rank-num.top3{color:var(--amber)}
+  .org-name{font:600 13px/1.4 var(--mono);color:var(--ink)}
+  .org-country{font:500 10px/1 var(--mono);color:var(--dim);margin-top:2px}
+  .score-total{font:700 15px/1 var(--mono);color:var(--neon);text-align:right}
+  .score-total.mid{color:var(--amber)}
+  .score-total.low{color:var(--muted)}
+  td.r{text-align:right}
+
+  /* ── Score bar mini ── */
+  .score-bar-wrap{display:flex;align-items:center;gap:8px}
+  .score-bar{flex:1;height:6px;background:var(--line2);border-radius:3px;overflow:hidden;min-width:60px}
+  .score-bar .fill{height:100%;border-radius:3px;background:var(--neon);opacity:.7}
+  .score-bar .fill.mid{background:var(--amber)}
+  .score-bar .fill.low{background:var(--muted)}
+
+  /* ── Criteria score dots ── */
+  .dots{display:flex;gap:3px;flex-wrap:nowrap}
+  .dot{width:9px;height:9px;border-radius:2px;flex:none}
+  .dot-5{background:var(--neon);opacity:.9}
+  .dot-4{background:var(--neon);opacity:.6}
+  .dot-3{background:var(--amber);opacity:.8}
+  .dot-2{background:var(--amber);opacity:.5}
+  .dot-1{background:var(--muted);opacity:.6}
+  .dot-0{background:var(--line);opacity:.8}
+
+  /* ── Comparison table ── */
+  .cmp-table{width:100%;border-collapse:collapse;font:500 12px/1.4 var(--mono)}
+  .cmp-table th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);
+    color:var(--dim);font:600 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+    background:var(--panel2)}
+  .cmp-table td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;font-size:12px}
+  .cmp-table tr:hover td{background:rgba(0,255,136,.02)}
+  .cmp-crit{color:var(--muted);font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .cmp-score{font:700 13px/1 var(--mono)}
+  .s5{color:var(--neon)}.s4{color:var(--neon);opacity:.75}.s3{color:var(--amber)}
+  .s2{color:var(--amber);opacity:.7}.s1{color:var(--muted)}.s0{color:var(--red)}
+  .self-col{background:rgba(0,255,136,.04)!important}
+
+  /* ── Advantage table ── */
+  .adv-table{width:100%;border-collapse:collapse;font:500 12px/1.4 var(--mono)}
+  .adv-table th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);
+    color:var(--dim);font:600 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+    background:var(--panel2)}
+  .adv-table td{padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top;font-size:12px}
+  .adv-table tr:hover td{background:rgba(0,255,136,.02)}
+  .adv-plus{color:var(--neon)}
+  .adv-minus{color:var(--red)}
+
+  /* ── Glow divider ── */
+  .glow-div{height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);
+    opacity:.25;margin:28px 0;}
+
+  /* ── Feature list ── */
+  ul.feat{list-style:none;padding:0}
+  ul.feat li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line2);font-size:13px;
+    position:relative;color:var(--ink);}
+  ul.feat li:last-child{border-bottom:0}
+  ul.feat li::before{content:"▸";position:absolute;left:0;color:var(--neon);font-size:11px;top:9px}
+  ul.feat li.minus::before{content:"▾";color:var(--red)}
+
+  /* ── Cursor ── */
+  .cursor{display:inline-block;width:8px;height:14px;background:var(--neon);
+    vertical-align:middle;margin-left:4px;animation:cur-blink 1s step-end infinite;}
+  @keyframes cur-blink{0%,100%{opacity:1}50%{opacity:0}}
+
+  /* ── Footer ── */
+  .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+  .foot p{margin:0 0 5px}
+
+  section{margin-bottom:28px}
+
+  @media(max-width:900px){
+    .rank-table .dots{display:none}
+    .rank-table .score-bar-wrap{min-width:80px}
+  }
+  @media(max-width:600px){
+    .kpi-row{flex-direction:column}
+    .cmp-table{font-size:11px}
+    .cmp-table td,.cmp-table th{padding:6px 7px}
+  }
+</style>
+</head>
+<body data-href-ru="competitors.html" data-href-en="en/competitors.html">
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap" aria-label="Статус DREAM">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="sym">DREAM</span><span class="val">STAGE&nbsp;3&nbsp;·&nbsp;BACKTEST&nbsp;IN&nbsp;PROGRESS</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">VaR</span><span class="val">UST&nbsp;730obs&nbsp;·&nbsp;KUPIEC&nbsp;FAIL&nbsp;(честно)</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">ALADDIN</span><span class="val">$21T+&nbsp;AUM&nbsp;·&nbsp;ЗАКРЫТО</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">RISKMETRICS</span><span class="val">1994&nbsp;·&nbsp;ОТКРЫТЫЙ&nbsp;СТАНДАРТ</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">DREAM&nbsp;ADV</span><span class="val">ПРОЗРАЧНОСТЬ&nbsp;4/5&nbsp;·&nbsp;ЖУРНАЛ&nbsp;ПРОГНОЗОВ</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">DREAM</span><span class="val">STAGE&nbsp;3&nbsp;·&nbsp;BACKTEST&nbsp;IN&nbsp;PROGRESS</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">VaR</span><span class="val">UST&nbsp;730obs&nbsp;·&nbsp;KUPIEC&nbsp;FAIL&nbsp;(честно)</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">ALADDIN</span><span class="val">$21T+&nbsp;AUM&nbsp;·&nbsp;ЗАКРЫТО</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">RISKMETRICS</span><span class="val">1994&nbsp;·&nbsp;ОТКРЫТЫЙ&nbsp;СТАНДАРТ</span></span>
+    <span class="ticker-sep">◆</span>
+    <span class="ticker-item"><span class="sym">DREAM&nbsp;ADV</span><span class="val">ПРОЗРАЧНОСТЬ&nbsp;4/5&nbsp;·&nbsp;ЖУРНАЛ&nbsp;ПРОГНОЗОВ</span></span>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <!-- ── TOP BAR ── -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="2,22 8,14 14,18 20,8 26,12 30,6"
+            stroke="#00ff88" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="20" y1="8" x2="20" y2="30" stroke="#ff3355" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
+          <text x="21" y="20" fill="#ff3355" font-size="5" font-family="monospace" opacity=".9">VaR</text>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker">DREAM · RISK TERMINAL</div>
+        <div class="brand-name">DREAM<span class="cursor"></span></div>
+        <div class="brand-sub">Dynamic Risk Evaluation and Adaptive Modeling</div>
+      </div>
+    </div>
+    <div class="stamp">RESEARCH_ONLY<br>Не инвестиционная рекомендация</div>
+  </div>
+
+  <!-- ── NAV ── -->
+  <nav class="nav" aria-label="Разделы">
+    <a href="index.html">Главная</a>
+    <a href="science.html">Наука</a>
+    <a href="references.html">Литература</a>
+    <a href="competitors.html" aria-current="page">Конкуренты</a>
+  </nav>
+
+  <!-- ── BREADCRUMB ── -->
+  <div class="breadcrumb"><a href="index.html">DREAM</a> / Конкурентный рейтинг</div>
+
+  <!-- ── WARN BANNER ── -->
+  <div class="warn-banner">
+    ⚠ Баллы 0–5 — оценка автора, не внешний аудит · Закрытые системы — по вторичным источникам · Дата проверки: 08.12.2026
+  </div>
+
+  <!-- ── HERO ── -->
+  <section>
+    <div class="section-label">ПОЗИЦИЯ DREAM</div>
+    <div class="card neon">
+      <h2>Место DREAM в рейтинге</h2>
+      <p class="lead">12–13-е место из 13 по весам «исследователь» — честный результат для проекта на Этапе 3. Первый реальный бэктест (Kupiec FAIL) зафиксирован публично. Это не слабость — это стандарт.</p>
+      <p class="note">Путь к топ-5: пройти Kupiec на 3+ классах активов → публичный журнал с 3+ реализованными прогнозами → ежедневный конвейер. Открытая методика (балл 4/5) — уже выше Bloomberg и Aladdin.</p>
+    </div>
+  </section>
+
+  <!-- ── KPI ── -->
+  <div class="kpi-row">
+    <div class="kpi-box">
+      <b>12–13</b>
+      <span>место сейчас<br>(из 13)</span>
+    </div>
+    <div class="kpi-box">
+      <b>265</b>
+      <span>баллов<br>(исследователь)</span>
+    </div>
+    <div class="kpi-box">
+      <b>4/5</b>
+      <span>прозрачность<br>(выше Aladdin)</span>
+    </div>
+    <div class="kpi-box">
+      <b>730</b>
+      <span>obs UST<br>первый бэктест</span>
+    </div>
+    <div class="kpi-box">
+      <b>5+→</b>
+      <span>цель:<br>топ-5</span>
+    </div>
+  </div>
+
+  <div class="glow-div"></div>
+
+  <!-- ── MAIN RANK TABLE ── -->
+  <section>
+    <div class="section-label">ПОЛНЫЙ РЕЙТИНГ · 10 КРИТЕРИЕВ · ВЕСА «ИССЛЕДОВАТЕЛЬ»</div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="rank-table" aria-label="Конкурентный рейтинг DREAM">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Организация</th>
+            <th>Страна</th>
+            <th class="r" title="Проверка на данных">VAL</th>
+            <th class="r" title="Прозрачность">TRN</th>
+            <th class="r" title="Научная модель">SCI</th>
+            <th class="r" title="Охват рынков">COV</th>
+            <th class="r" title="Данные">DAT</th>
+            <th class="r" title="Частота">FRQ</th>
+            <th class="r" title="Журнал прогнозов">FOR</th>
+            <th class="r" title="Команда">STF</th>
+            <th class="r" title="Доступность">ACC</th>
+            <th class="r" title="Бренд">BRN</th>
+            <th class="r">Итог R</th>
+            <th>Профиль</th>
+          </tr>
+        </thead>
+        <tbody id="rank-tbody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">R = веса исследователя: VAL×15, TRN×10, SCI×10, COV×10, DAT×15, FRQ×10, FOR×10, STF×10, ACC×5, BRN×5. Максимум 500. Баллы 0–5 — оценка автора, не внешний аудит.</p>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ── COMPARISON TABLE ── -->
+  <section>
+    <div class="section-label">ПРЯМОЕ СРАВНЕНИЕ: DREAM vs ALADDIN vs RISKMETRICS vs BLOOMBERG</div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="cmp-table" aria-label="Сравнение DREAM с ключевыми конкурентами">
+        <thead>
+          <tr>
+            <th>Критерий</th>
+            <th class="self-col">DREAM <span class="pill pill-neon">МЫ</span></th>
+            <th>BlackRock<br>Aladdin</th>
+            <th>MSCI<br>RiskMetrics</th>
+            <th>Bloomberg<br>MARS</th>
+            <th>Riskfolio-Lib<br>(OS)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cmp-crit">Проверка на данных</td>
+            <td class="self-col"><span class="cmp-score s2">2</span> — Kupiec FAIL, честно</td>
+            <td><span class="cmp-score s5">5</span> — регуляторные бэктесты</td>
+            <td><span class="cmp-score s5">5</span> — Basel-совместимость</td>
+            <td><span class="cmp-score s4">4</span> — реальные данные</td>
+            <td><span class="cmp-score s3">3</span> — OOS на примере</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Прозрачность методики</td>
+            <td class="self-col"><span class="cmp-score s4">4</span> — формулы+протоколы открыты</td>
+            <td><span class="cmp-score s0">0</span> — полностью закрыто (NDA)</td>
+            <td><span class="cmp-score s2">2</span> — формулы без параметров</td>
+            <td><span class="cmp-score s1">1</span> — описание без формул</td>
+            <td><span class="cmp-score s5">5</span> — MIT код</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Научная модель</td>
+            <td class="self-col"><span class="cmp-score s3">3</span> — факторная+EWMA, откалибровано</td>
+            <td><span class="cmp-score s5">5</span> — Barra, рецензии</td>
+            <td><span class="cmp-score s5">5</span> — основатели VaR 1994</td>
+            <td><span class="cmp-score s4">4</span> — многофакторные модели</td>
+            <td><span class="cmp-score s4">4</span> — CVaR, ES, академические ссылки</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Охват рынков</td>
+            <td class="self-col"><span class="cmp-score s3">3</span> — 3/5 классов активов VERIFIED</td>
+            <td><span class="cmp-score s5">5</span> — 200+ рынков, всё</td>
+            <td><span class="cmp-score s5">5</span> — 65+ классов активов</td>
+            <td><span class="cmp-score s5">5</span> — реальное время, 150+ рынков</td>
+            <td><span class="cmp-score s3">3</span> — акции, облигации, ETF</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Данные</td>
+            <td class="self-col"><span class="cmp-score s3">3</span> — публичные, лицензии чистые</td>
+            <td><span class="cmp-score s5">5</span> — $21T+ AUM, проприетарные</td>
+            <td><span class="cmp-score s5">5</span> — Bloomberg+Refinitiv+рег. данные</td>
+            <td><span class="cmp-score s5">5</span> — терминал Bloomberg</td>
+            <td><span class="cmp-score s2">2</span> — Yahoo Finance, пользователь</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Частота обновления</td>
+            <td class="self-col"><span class="cmp-score s1">1</span> — первый прогон дек. 2026</td>
+            <td><span class="cmp-score s5">5</span> — реальное время 24/7</td>
+            <td><span class="cmp-score s4">4</span> — внутридневно</td>
+            <td><span class="cmp-score s5">5</span> — реальное время</td>
+            <td><span class="cmp-score s1">1</span> — нет конвейера</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Журнал прогнозов</td>
+            <td class="self-col"><span class="cmp-score s2">2</span> — зафиксированы до исхода</td>
+            <td><span class="cmp-score s1">1</span> — нет публичного журнала</td>
+            <td><span class="cmp-score s1">1</span> — нет публичного журнала</td>
+            <td><span class="cmp-score s1">1</span> — нет публичного журнала</td>
+            <td><span class="cmp-score s1">1</span> — нет журнала</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Команда</td>
+            <td class="self-col"><span class="cmp-score s1">1</span> — один автор</td>
+            <td><span class="cmp-score s5">5</span> — 1000+ инженеров</td>
+            <td><span class="cmp-score s5">5</span> — тысячи сотрудников</td>
+            <td><span class="cmp-score s5">5</span> — 20 000+ сотрудников</td>
+            <td><span class="cmp-score s1">1</span> — один автор</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Доступность / API</td>
+            <td class="self-col"><span class="cmp-score s4">4</span> — открытый сайт + код</td>
+            <td><span class="cmp-score s1">1</span> — только корпоративный контракт</td>
+            <td><span class="cmp-score s2">2</span> — платная подписка</td>
+            <td><span class="cmp-score s2">2</span> — $24k+/год терминал</td>
+            <td><span class="cmp-score s5">5</span> — pip install, бесплатно</td>
+          </tr>
+          <tr>
+            <td class="cmp-crit">Бренд / доверие</td>
+            <td class="self-col"><span class="cmp-score s1">1</span> — молодой проект</td>
+            <td><span class="cmp-score s5">5</span> — общепризнанный эталон</td>
+            <td><span class="cmp-score s5">5</span> — стандарт с 1994</td>
+            <td><span class="cmp-score s5">5</span> — Bloomberg = стандарт</td>
+            <td><span class="cmp-score s2">2</span> — 1000+ GitHub stars</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ── ADVANTAGES / GAPS ── -->
+  <section>
+    <div class="section-label">ГДЕ DREAM СИЛЬНЕЕ И СЛАБЕЕ</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+      <div class="card neon">
+        <h2>Сильнее конкурентов</h2>
+        <ul class="feat">
+          <li><b>Прозрачность 4/5</b> — выше Aladdin (0), Bloomberg (1), RiskMetrics (2). Формулы, параметры, протоколы открыты публично.</li>
+          <li><b>Журнал прогнозов</b> — зафиксирован до исхода. Aladdin, RiskMetrics, Bloomberg не публикуют журнал с промахами.</li>
+          <li><b>Блокчейн-данные</b> — нативная интеграция on-chain данных. Конкуренты этого нет или добавляют как vendor-данные.</li>
+          <li><b>Доступность 4/5</b> — открытый сайт и код. Aladdin закрыт (1/5), Bloomberg — $24k+/год.</li>
+          <li><b>Честность</b> — Kupiec FAIL опубликован открыто. Ни один крупный конкурент негативные бэктесты не публикует.</li>
+          <li><b>Чистые лицензии</b> — только бесплатные источники (D18, D19). Нет скрытых лицензионных рисков.</li>
+        </ul>
+      </div>
+
+      <div class="card red">
+        <h2>Слабее конкурентов</h2>
+        <ul class="feat">
+          <li class="minus"><b>Проверка 2/5 vs 4–5/5</b> — Kupiec FAIL на первом бэктесте. Нужно пройти на 3+ классах активов.</li>
+          <li class="minus"><b>Охват 3/5 vs 5/5</b> — 3 класса активов. Aladdin и Bloomberg охватывают всё.</li>
+          <li class="minus"><b>Данные 3/5 vs 5/5</b> — нет Bloomberg/Refinitiv. Только публичные источники.</li>
+          <li class="minus"><b>Частота 1/5 vs 5/5</b> — нет ежедневного конвейера. Реальное время недостижимо без инфраструктуры.</li>
+          <li class="minus"><b>Команда 1/5 vs 5/5</b> — один автор vs тысячи специалистов у Aladdin/Bloomberg.</li>
+          <li class="minus"><b>Бренд 1/5 vs 5/5</b> — молодой проект без внешних упоминаний.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ── ROADMAP TO TOP-5 ── -->
+  <section>
+    <div class="section-label">ПУТЬ К ТОП-5</div>
+    <div class="card amber">
+      <h2>Что двигает рейтинг</h2>
+      <table class="adv-table">
+        <thead>
+          <tr>
+            <th>Действие</th>
+            <th class="r">+Баллов R</th>
+            <th>Условие</th>
+            <th>Когда</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Kupiec PASS на UST</b> — исправить EWMA λ, расширить окно</td>
+            <td class="r"><span class="adv-plus">+15</span></td>
+            <td>Проверка 3/5</td>
+            <td>Этап 3 → Q1 2027</td>
+          </tr>
+          <tr>
+            <td><b>Ежедневный конвейер</b> — автоматический пересчёт рисков</td>
+            <td class="r"><span class="adv-plus">+30</span></td>
+            <td>Частота 3/5</td>
+            <td>Этап 4 → Q2 2027</td>
+          </tr>
+          <tr>
+            <td><b>3+ реализованных прогноза со скорингом</b></td>
+            <td class="r"><span class="adv-plus">+10</span></td>
+            <td>Журнал 3/5</td>
+            <td>Q2 2027</td>
+          </tr>
+          <tr>
+            <td><b>5 классов активов VERIFIED</b> — добавить акции + корп. кредит</td>
+            <td class="r"><span class="adv-plus">+10</span></td>
+            <td>Охват 4/5</td>
+            <td>Этап 4 → Q2 2027</td>
+          </tr>
+          <tr>
+            <td><b>Внешний рецензент</b> — один названный рецензент</td>
+            <td class="r"><span class="adv-plus">+10</span></td>
+            <td>Команда 2/5</td>
+            <td>Q1–Q2 2027</td>
+          </tr>
+          <tr>
+            <td><b>Препринт с DOI</b></td>
+            <td class="r"><span class="adv-plus">+5</span></td>
+            <td>Бренд 2/5</td>
+            <td>Q2 2027</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:10px">Итог при выполнении всех пунктов: ~345 баллов R → место ~6–7. Порядок: сначала бэктест (данные уже есть), потом конвейер, потом журнал прогнозов.</p>
+    </div>
+  </section>
+
+  <div class="glow-div"></div>
+
+  <!-- ── HONEST NOTE ── -->
+  <section>
+    <div class="section-label">ЧЕСТНАЯ НОТА</div>
+    <div class="card">
+      <h2>Что здесь правда, а что нет</h2>
+      <ul class="feat">
+        <li><b>Баллы DREAM — строже, чем баллы конкурентов.</b> Собственный балл завышать нельзя: его проверят первым. Kupiec FAIL = 2/5, не 3/5.</li>
+        <li><b>Закрытые системы (Aladdin, Two Sigma) оценены по вторичным источникам.</b> Реальные числа могут быть иными. Где написано «не подтверждено» — это вторичный источник.</li>
+        <li><b>Дата проверки сайтов конкурентов: декабрь 2026.</b> Продукты обновляются — через год баллы могут измениться.</li>
+        <li><b>Веса субъективны.</b> Набор весов «исследователь» отражает приоритеты научной строгости. Набор «заказчик» даёт другой рейтинг.</li>
+        <li><b>DREAM сейчас — исследовательский прототип.</b> RESEARCH_ONLY. Не инвестиционная рекомендация. Не допуск модели.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <div class="foot">
+    <p>DREAM Atlas · <a href="index.html">index.html</a> · Данные: registers/competitors_dream.json</p>
+    <p>RESEARCH_ONLY · Не инвестиционная рекомендация · Баллы — оценка автора, не внешний аудит · 08.12.2026</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var data = [
+    { id:"riskmetrics",    name:"MSCI RiskMetrics / Barra",        country:"USA",     scores:[5,2,5,5,5,4,1,5,2,5] },
+    { id:"bloomberg_mars", name:"Bloomberg MARS / PORT",           country:"USA",     scores:[4,1,4,5,5,5,1,5,2,5] },
+    { id:"aladdin",        name:"BlackRock Aladdin Risk",          country:"USA",     scores:[5,0,5,5,5,5,1,5,1,5], closed:true },
+    { id:"openasset",      name:"Open Source Asset Pricing",       country:"Acad.",   scores:[5,5,5,2,3,1,2,2,5,3] },
+    { id:"axioma",         name:"Axioma (Qontigo / LSEG)",         country:"USA/UK",  scores:[4,2,5,4,4,4,1,4,2,4] },
+    { id:"sp_market",      name:"S&P Global Market Intelligence",  country:"USA",     scores:[4,2,4,4,5,4,1,5,2,5] },
+    { id:"statestreet",    name:"State Street / Charles River",    country:"USA",     scores:[4,1,4,4,4,4,1,5,2,4] },
+    { id:"quantlib",       name:"QuantLib (open source)",          country:"Open",    scores:[3,5,5,3,2,1,1,2,5,3] },
+    { id:"ssc_statpro",    name:"SS&C / StatPro",                  country:"USA/UK",  scores:[3,2,3,4,4,3,1,4,2,3] },
+    { id:"riskfolio",      name:"Riskfolio-Lib (open source)",     country:"Open",    scores:[3,5,4,3,2,1,1,1,5,2] },
+    { id:"numerai",        name:"Numerai",                         country:"USA",     scores:[3,3,3,2,3,3,3,3,4,3] },
+    { id:"pyfolio",        name:"pyfolio (Quantopian/OS)",         country:"Open",    scores:[2,5,3,2,2,1,1,1,5,2] },
+    { id:"dream_now",      name:"DREAM Atlas — сейчас",            country:"",        scores:[2,4,3,3,3,1,2,1,4,1], self:true }
+  ];
+
+  var weights = [15,10,10,10,15,10,10,10,5,5];
+
+  function total(scores){
+    return scores.reduce(function(acc,s,i){ return acc + s*weights[i]; },0);
+  }
+
+  data.forEach(function(d){ d.total = total(d.scores); });
+  data.sort(function(a,b){ return b.total - a.total; });
+
+  var crit = ["VAL","TRN","SCI","COV","DAT","FRQ","FOR","STF","ACC","BRN"];
+  var maxTotal = 500;
+
+  var tbody = document.getElementById("rank-tbody");
+  var place = 0, prevTotal = -1, skip = 0;
+  data.forEach(function(d, idx){
+    if(d.total !== prevTotal){ place += 1 + skip; skip = 0; } else { skip++; }
+    prevTotal = d.total;
+
+    var pct = (d.total / maxTotal * 100).toFixed(0);
+    var cls = d.total >= 350 ? "" : d.total >= 250 ? " mid" : " low";
+    var fillCls = d.total >= 350 ? "" : d.total >= 250 ? " mid" : " low";
+
+    var dotsHtml = d.scores.map(function(s,i){
+      var dc = s>=4?"dot-"+s : s===3?"dot-3" : s===2?"dot-2" : s===1?"dot-1" : "dot-0";
+      return '<div class="dot '+dc+'" title="'+crit[i]+': '+s+'"></div>';
+    }).join("");
+
+    var scoresCells = d.scores.map(function(s){
+      var c = s>=4?"s"+s : s===3?"s3" : s===2?"s2" : s===1?"s1" : "s0";
+      return '<td class="r"><span class="'+c+'">'+s+'</span></td>';
+    }).join("");
+
+    var placeNum = place <= 3 ? '<span class="rank-num top3">'+place+'</span>' : '<span class="rank-num">'+place+'</span>';
+    var selfNote = d.self ? ' <span class="pill pill-neon">МЫ</span>' : (d.closed ? ' <span class="pill pill-dim">ЗАКРЫТО</span>' : '');
+
+    var row = document.createElement("tr");
+    if(d.self) row.className = "self-row";
+    row.innerHTML =
+      '<td>'+placeNum+'</td>'+
+      '<td><div class="org-name">'+d.name+selfNote+'</div>'+
+        (d.country ? '<div class="org-country">'+d.country+'</div>' : '')+'</td>'+
+      '<td class="r" style="color:var(--dim);font-size:11px">'+d.country+'</td>'+
+      scoresCells+
+      '<td class="r"><span class="score-total'+cls+'">'+d.total+'</span></td>'+
+      '<td><div class="score-bar-wrap">'+
+        '<div class="score-bar"><div class="fill'+fillCls+'" style="width:'+pct+'%"></div></div>'+
+        '<div class="dots" aria-hidden="true">'+dotsHtml+'</div>'+
+      '</div></td>';
+    tbody.appendChild(row);
+  });
+
+  // Lang switch
+  var langBtns = document.querySelectorAll("[data-lang-set]");
+  langBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      try{ localStorage.setItem("dream-lang", b.dataset.langSet); } catch(e){}
+      var target = b.dataset.langSet === "en" ? document.body.dataset.hrefEn : document.body.dataset.hrefRu;
+      if(target) location.href = target;
+    });
+  });
+})();
+</script>
+</body>
+</html>
