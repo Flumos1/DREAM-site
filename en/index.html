@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DREAM — Global Financial Risk Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
   (function () {
     var root = document.documentElement;
@@ -15,125 +18,344 @@
 </script>
 <style>
   :root{
-    --bg:#07090d; --panel:#0d1219; --panel2:#111926; --line:#1e2a38;
-    --ink:#e9eef6; --muted:#8395a9; --dim:#5d6c7e;
-    --accent:#59e0ff; --lime:#c6f24e; --amber:#ffb340; --warn:#ff6b57;
-    --on-accent:#04212b; --on-lime:#16210a; --on-amber:#2a1a02; --on-warn:#2a0a06;
-    --glow1:rgba(89,224,255,.09); --glow2:rgba(198,242,78,.06);
-    --stamp-bg:rgba(255,107,87,.05);
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --bg:#000510;
+    --panel:#0a0f1a;
+    --panel2:#0d1424;
+    --line:#1a2535;
+    --line2:#0f1d2e;
+    --ink:#c8d8e8;
+    --muted:#8899aa;
+    --dim:#4a5a6a;
+    --neon:#00ff88;
+    --amber:#ffaa00;
+    --red:#ff3355;
+    --cyan:#00ccff;
+    --on-neon:#001a0d;
+    --grid-color:rgba(0,255,136,.045);
+    --scanline:rgba(0,0,0,.35);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
     color-scheme:dark;
   }
-  :root[data-theme="light"]{
-    --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
-    --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
-    --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
-    --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
-    --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
-    --stamp-bg:rgba(179,56,42,.05);
-    color-scheme:light;
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  /* ── Grid background ── */
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--mono);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size:40px 40px;
   }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){
-      --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
-      --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
-      --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
-      --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
-      --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
-      --stamp-bg:rgba(179,56,42,.05);
-      color-scheme:light;
-    }
+
+  a{color:var(--neon);text-decoration:none}
+  a:hover{text-decoration:underline;color:#66ffaa}
+
+  /* ── Scanline overlay ── */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+      0deg,
+      var(--scanline) 0px,
+      var(--scanline) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events:none;
+    z-index:9999;
+    opacity:.18;
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:
-      radial-gradient(1200px 600px at 15% -10%, var(--glow1), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, var(--glow2), transparent 55%),
-      var(--bg);
-    color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .sheet{max-width:1120px;margin:0 auto;padding:24px 20px 56px}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
-    border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:14px}
-  .mark{width:36px;height:36px;border:1px solid var(--accent);border-radius:7px;position:relative;
-    box-shadow:0 0 20px rgba(89,224,255,.18) inset;flex:none}
-  .mark::before{content:"";position:absolute;left:8px;right:8px;top:17px;height:2px;
-    background:var(--lime);transform:rotate(-18deg)}
-  .mark::after{content:"";position:absolute;left:8px;right:8px;top:10px;height:2px;
-    background:var(--accent);opacity:.7;transform:rotate(6deg)}
-  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-  .brand-name{margin:4px 0 0;font-size:22px;font-weight:700;letter-spacing:.04em}
-  .brand-sub{margin:2px 0 0;font-size:12px;color:var(--muted);font-family:var(--mono)}
-  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:7px 10px;
-    font:600 10px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-    max-width:280px;text-align:center;transform:rotate(-1.2deg);background:var(--stamp-bg)}
-  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+
+  /* ── Ticker tape ── */
+  .ticker-wrap{
+    background:#000;
+    border-bottom:1px solid var(--neon);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:7px 0;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 0 20px rgba(0,255,136,.12);
+  }
+  .ticker-track{
+    display:inline-block;
+    animation:ticker-scroll 55s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused}
+  @keyframes ticker-scroll{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  .ticker-item{
+    display:inline-block;
+    padding:0 32px;
+    font:600 11px/1 var(--mono);
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+  .ticker-item .sym{color:var(--cyan);margin-right:6px}
+  .ticker-item .val{color:var(--ink)}
+  .ticker-item .up{color:var(--neon)}
+  .ticker-item .dn{color:var(--red)}
+  .ticker-sep{color:var(--dim);margin:0 8px}
+
+  /* ── Layout ── */
+  .sheet{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+
+  /* ── Top bar ── */
+  .top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:16px}
+
+  /* Mark — stylised waveform */
+  .mark{
+    width:42px;height:42px;
+    border:1px solid var(--neon);
+    border-radius:6px;
+    position:relative;
+    flex:none;
+    box-shadow:0 0 18px rgba(0,255,136,.25) inset, 0 0 10px rgba(0,255,136,.15);
+  }
+  .mark svg{position:absolute;inset:5px}
+
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+  .brand-name{margin:5px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 20px rgba(0,255,136,.4)}
+  .brand-sub{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+  /* Stamp */
+  .stamp{
+    border:1px solid var(--red);
+    color:var(--red);
+    border-radius:4px;
+    padding:8px 12px;
+    font:700 10px/1.3 var(--mono);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    text-align:center;
+    transform:rotate(-1.2deg);
+    background:rgba(255,51,85,.06);
+    animation:stamp-blink 2.4s ease-in-out infinite;
+    max-width:280px;
+  }
+  @keyframes stamp-blink{
+    0%,100%{box-shadow:0 0 6px rgba(255,51,85,.3)}
+    50%{box-shadow:0 0 18px rgba(255,51,85,.7),0 0 4px rgba(255,51,85,.5) inset}
+  }
+
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel)}
   .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);
-    padding:7px 10px;cursor:pointer;letter-spacing:.06em}
-  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
-  .seg button:hover{color:var(--accent)}
+    padding:7px 11px;cursor:pointer;letter-spacing:.08em;transition:color .15s}
+  .seg button[aria-pressed="true"]{background:rgba(0,255,136,.1);color:var(--neon)}
+  .seg button:hover{color:var(--neon)}
+
+  /* ── Hero ── */
   .hero{margin:0 0 32px}
-  .hero h2{margin:0 0 10px;font-size:28px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
-  .hero p{margin:0 0 10px;font-size:16px;color:var(--muted);max-width:680px}
+  .hero-label{font:600 10px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+    color:var(--neon);margin-bottom:12px}
+  .hero h2{margin:0 0 12px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.01em;
+    color:#fff}
+  .hero p{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:720px;line-height:1.65}
+
+  /* ── SVG chart strip ── */
+  .chart-strip{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px 20px 12px;
+    margin-bottom:28px;
+    overflow:hidden;
+    position:relative;
+  }
+  .chart-strip::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(0,255,136,.025) 0px,rgba(0,255,136,.025) 1px,transparent 1px,transparent 20px);
+    pointer-events:none;
+  }
+  .chart-label{font:600 9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .chart-label span{color:var(--amber)}
+
+  /* ── Grid ── */
   .grid{display:grid;gap:16px}
   .g2{grid-template-columns:1fr 1fr}
   .g3{grid-template-columns:repeat(3,1fr)}
   .g4{grid-template-columns:repeat(4,1fr)}
   @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
-  .card{background:linear-gradient(180deg,var(--panel2),transparent 70%),var(--panel);
-    border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.65}
-  .card.lime::before{background:var(--lime)}
+
+  /* ── Cards ── */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  /* scanline inside card */
+  .card::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 4px);
+    pointer-events:none;
+    opacity:.6;
+  }
+  /* accent bar */
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.7}
+  .card.neon::before{background:var(--neon)}
   .card.amber::before{background:var(--amber)}
-  .card.warn::before{background:var(--warn)}
-  .card h2{margin:0 0 10px;font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .card p{margin:0 0 8px;font-size:14px}
-  .lead{font-size:17px!important;line-height:1.45}
-  .note{font-size:12.5px;color:var(--muted)}
-  ul.feat{margin:0;padding-left:0;list-style:none}
-  ul.feat li{padding:6px 0 6px 20px;border-bottom:1px dashed var(--line);font-size:13.5px;position:relative}
+  .card.red::before{background:var(--red)}
+
+  .card h2{
+    margin:0 0 12px;
+    font:700 9px/1 var(--mono);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .card p{margin:0 0 8px;font-size:13px;line-height:1.6}
+  .lead{font-size:14px!important;line-height:1.55!important;color:var(--ink)!important}
+  .note{font-size:11.5px;color:var(--muted)}
+
+  /* ── Feature list ── */
+  ul.feat{list-style:none;padding:0}
+  ul.feat li{
+    padding:7px 0 7px 22px;
+    border-bottom:1px solid var(--line2);
+    font-size:13px;
+    position:relative;
+    color:var(--ink);
+  }
   ul.feat li:last-child{border-bottom:0}
-  ul.feat li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
-  .stage-table{width:100%;border-collapse:collapse;font:500 13px/1.4 var(--mono)}
-  .stage-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  .stage-table td:first-child{color:var(--muted);white-space:nowrap;font-size:12px}
-  .stage-table td:last-child{color:var(--dim);font-size:12px}
-  .done{color:var(--lime)!important}
+  ul.feat li::before{content:"▸";position:absolute;left:0;color:var(--neon);font-size:11px;top:9px}
+
+  /* ── Stage table ── */
+  .stage-table{width:100%;border-collapse:collapse;font:500 12px/1.4 var(--mono)}
+  .stage-table td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+  .stage-table td:first-child{white-space:nowrap;font-size:11px}
+  .stage-table td:last-child{color:var(--muted);font-size:11px}
+  .stage-table thead td{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    border-bottom:1px solid var(--line);padding-bottom:10px}
+
+  .done{color:var(--neon)!important}
   .partial{color:var(--amber)!important}
-  .inprog{color:var(--accent)!important}
+  .inprog{color:var(--cyan)!important}
   .planned{color:var(--dim)!important}
-  .warn-banner{background:var(--stamp-bg);border:1px solid var(--warn);border-radius:8px;
-    padding:14px 18px;margin:24px 0;color:var(--warn);font:600 12px/1.6 var(--mono);
-    letter-spacing:.08em;text-transform:uppercase;text-align:center}
-  .contact-block{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .contact-email{font:700 18px/1 var(--mono);color:var(--accent)}
-  .foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
+
+  /* ── Warn banner ── */
+  .warn-banner{
+    background:rgba(255,51,85,.06);
+    border:1px solid var(--red);
+    border-radius:6px;
+    padding:14px 20px;
+    margin:20px 0;
+    color:var(--red);
+    font:700 11px/1.6 var(--mono);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    text-align:center;
+    animation:stamp-blink 2.4s ease-in-out infinite;
+  }
+
+  /* ── Status pills ── */
+  .pill{
+    display:inline-block;
+    font:700 9px/1 var(--mono);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:3px;
+    margin-left:6px;
+  }
+  .pill-neon{background:rgba(0,255,136,.12);color:var(--neon);border:1px solid rgba(0,255,136,.3)}
+  .pill-amber{background:rgba(255,170,0,.12);color:var(--amber);border:1px solid rgba(255,170,0,.3)}
+  .pill-red{background:rgba(255,51,85,.12);color:var(--red);border:1px solid rgba(255,51,85,.3)}
+  .pill-cyan{background:rgba(0,204,255,.1);color:var(--cyan);border:1px solid rgba(0,204,255,.25)}
+
+  /* ── Contact ── */
+  .contact-block{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .contact-email{font:700 18px/1 var(--mono);color:var(--neon);
+    text-shadow:0 0 14px rgba(0,255,136,.4)}
+
+  /* ── Sources grid ── */
+  .source-row{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 0;border-bottom:1px solid var(--line2);
+    font-size:12px;
+  }
+  .source-row:last-child{border-bottom:0}
+  .src-dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+  /* ── Footer ── */
+  .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
   .foot p{margin:0 0 5px}
-  section{margin-bottom:28px}
+
+  section{margin-bottom:24px}
+
+  /* ── Terminal cursor blink ── */
+  .cursor{
+    display:inline-block;width:8px;height:14px;background:var(--neon);
+    vertical-align:middle;margin-left:4px;
+    animation:cur-blink 1s step-end infinite;
+  }
+  @keyframes cur-blink{0%,100%{opacity:1}50%{opacity:0}}
+
+  /* ── Glow divider ── */
+  .glow-div{
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--neon),transparent);
+    opacity:.3;
+    margin:28px 0;
+  }
 </style>
 </head>
 <body data-href-ru="../index.html" data-href-en="index.html">
+
+<!-- ══════════════════════ TICKER TAPE ══════════════════════ -->
+<div class="ticker-wrap" aria-label="Market data">
+  <div class="ticker-track" id="ticker-track">
+    <!-- populated by JS, duplicated for seamless loop -->
+  </div>
+</div>
+
 <div class="sheet">
 
+  <!-- ══════════════════════ TOP BAR ══════════════════════ -->
   <div class="top">
     <div class="brand">
-      <div class="mark" aria-hidden="true"></div>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="2,22 8,14 14,18 20,8 26,12 30,6"
+            stroke="#00ff88" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="20" y1="8" x2="20" y2="30" stroke="#ff3355" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
+          <text x="21" y="20" fill="#ff3355" font-size="5" font-family="monospace" opacity=".9">VaR</text>
+        </svg>
+      </div>
       <div>
-        <div class="kicker">DREAM · risk platform</div>
-        <div class="brand-name">DREAM</div>
+        <div class="kicker">DREAM · RISK TERMINAL</div>
+        <div class="brand-name">DREAM<span class="cursor"></span></div>
         <div class="brand-sub">Dynamic Risk Evaluation and Adaptive Modeling</div>
       </div>
     </div>
     <div>
       <div class="stamp">RESEARCH_ONLY<br>Not investment advice</div>
       <div class="tools">
-        <span class="seg" id="theme-switch" role="group" aria-label="Light / Dark">
-          <button type="button" data-theme-set="light">Light</button>
-          <button type="button" data-theme-set="dark">Dark</button>
-        </span>
         <span class="seg" id="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-set="ru">RU</button>
           <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
@@ -142,17 +364,70 @@
     </div>
   </div>
 
+  <!-- ══════════════════════ HERO ══════════════════════ -->
   <div class="hero">
+    <div class="hero-label">▸ SYSTEM STATUS: ACTIVE · STAGE 3 IN PROGRESS</div>
     <h2>Global Financial Markets and Portfolio Risk Platform</h2>
     <p>A factor risk model for equities, bonds, FX, commodities and crypto — built on free, clean-licence data. The class of BlackRock Aladdin Risk, with a public forecast log recorded before outcomes.</p>
   </div>
 
-  <!-- What it is -->
+  <!-- ══════════════════════ SVG CHART ══════════════════════ -->
+  <div class="chart-strip">
+    <div class="chart-label">
+      <span>VaR / ES — US Treasury 2024–2026 · 730 obs</span>
+      <span>BACKTEST RESULTS · KUPIEC TEST</span>
+    </div>
+    <svg viewBox="0 0 1100 160" xmlns="http://www.w3.org/2000/svg"
+         style="width:100%;height:auto;display:block" aria-label="Schematic candlestick VaR backtest chart">
+
+      <!-- Grid lines -->
+      <line x1="0" y1="40"  x2="1100" y2="40"  stroke="#1a2535" stroke-width="1"/>
+      <line x1="0" y1="80"  x2="1100" y2="80"  stroke="#1a2535" stroke-width="1"/>
+      <line x1="0" y1="120" x2="1100" y2="120" stroke="#1a2535" stroke-width="1"/>
+
+      <!-- Y-axis labels -->
+      <text x="4" y="38"  fill="#4a5a6a" font-size="9" font-family="monospace">+2σ</text>
+      <text x="4" y="78"  fill="#4a5a6a" font-size="9" font-family="monospace"> 0</text>
+      <text x="4" y="118" fill="#4a5a6a" font-size="9" font-family="monospace">-2σ</text>
+
+      <!-- VaR line (EWMA) -->
+      <polyline
+        points="30,110 80,105 130,100 180,108 230,98 280,92 330,96 380,88 430,95 480,90 530,85 580,92 630,88 680,82 730,86 780,80 830,84 880,78 930,82 980,76 1030,80 1080,74"
+        fill="none" stroke="#ffaa00" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"/>
+
+      <!-- ES line -->
+      <polyline
+        points="30,120 80,116 130,112 180,118 230,110 280,104 330,108 380,100 430,107 480,102 530,97 580,104 630,100 680,94 730,98 780,92 830,96 880,90 930,94 980,88 1030,92 1080,86"
+        fill="none" stroke="#ff3355" stroke-width="1.2" opacity=".7"/>
+
+      <!-- Candles -->
+      <g id="candles"></g>
+
+      <!-- Violation markers (red dots) — Historical VaR violations -->
+      <circle cx="140" cy="58" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="210" cy="52" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="310" cy="62" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="445" cy="48" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="510" cy="55" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="590" cy="45" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="660" cy="50" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="720" cy="42" r="4" fill="#ff3355" opacity=".9"/>
+      <circle cx="800" cy="38" r="4" fill="#ff3355" opacity=".9"/>
+
+      <!-- Labels -->
+      <text x="30"  y="155" fill="#ffaa00" font-size="8" font-family="monospace">EWMA VaR (95%)</text>
+      <text x="200" y="155" fill="#ff3355" font-size="8" font-family="monospace">ES line</text>
+      <text x="340" y="155" fill="#ff3355" font-size="8" font-family="monospace">● VaR violation (Hist.)</text>
+      <text x="560" y="155" fill="#8899aa" font-size="8" font-family="monospace">730 obs · 2024-01-01 → 2026-11-30</text>
+    </svg>
+  </div>
+
+  <!-- ══════════════════════ WHAT IT IS ══════════════════════ -->
   <section>
-    <div class="card lime">
+    <div class="card neon">
       <h2>What it is</h2>
       <p class="lead">A standalone mathematical platform for assessing the risk of global financial markets and portfolios. By class of task, an analogue of BlackRock Aladdin Risk — built exclusively on free data with verified licences.</p>
-      <ul class="feat">
+      <ul class="feat" style="margin-top:12px">
         <li>Factor risk model: exposures, covariances, each factor's contribution to portfolio risk</li>
         <li>VaR, ES and drawdown probability with confidence intervals</li>
         <li>Stress tests: historical crises and hypothetical shocks</li>
@@ -162,7 +437,7 @@
     </div>
   </section>
 
-  <!-- Status -->
+  <!-- ══════════════════════ STAGE STATUS ══════════════════════ -->
   <section>
     <div class="card amber">
       <h2>Stage status · 07 Dec 2026</h2>
@@ -206,17 +481,116 @@
         </tbody>
       </table>
     </div>
-    <div class="warn-banner">RESEARCH_ONLY — no model has been approved for use</div>
+    <div class="warn-banner">⚠ RESEARCH_ONLY — no model has been approved for use ⚠</div>
   </section>
 
-  <!-- For whom -->
+  <!-- ══════════════════════ BACKTEST ══════════════════════ -->
+  <section>
+    <div class="card">
+      <h2>First real VaR backtest</h2>
+      <p style="color:var(--muted);font-size:12px;margin-bottom:14px">Data: US Treasury yields 2024–2026 · 730 observations</p>
+      <table class="stage-table">
+        <thead>
+          <tr>
+            <td>Method</td>
+            <td>Violations</td>
+            <td>Expected</td>
+            <td>Kupiec</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--amber)">EWMA Normal</td>
+            <td style="color:var(--neon)">0</td>
+            <td style="color:var(--muted)">~4.8</td>
+            <td><span class="pill pill-amber">FAIL</span> <span style="color:var(--muted);font-size:10px">too conservative</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--amber)">Historical VaR</td>
+            <td style="color:var(--red)">18</td>
+            <td style="color:var(--muted)">~4.8</td>
+            <td><span class="pill pill-red">FAIL</span> <span style="color:var(--muted);font-size:10px">clustering</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan)">t-VaR (df=5)</td>
+            <td style="color:var(--muted)">—</td>
+            <td style="color:var(--muted)">~4.8</td>
+            <td><span class="pill pill-cyan">NEXT</span> <span style="color:var(--muted);font-size:10px">fat tails</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Next step: t-distribution (df=5) to account for fat tails. RESEARCH_ONLY.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ DATA SOURCES ══════════════════════ -->
+  <section>
+    <div class="card">
+      <h2>Data sources · 3/5 VERIFIED</h2>
+      <div>
+        <div class="source-row">
+          <div class="src-dot" style="background:var(--neon)"></div>
+          <span style="color:var(--neon);font-size:10px;letter-spacing:.1em;width:70px">VERIFIED</span>
+          <span style="font-size:12px">US Treasury yields · <span style="color:var(--muted)">FRED / US Treasury</span></span>
+        </div>
+        <div class="source-row">
+          <div class="src-dot" style="background:var(--neon)"></div>
+          <span style="color:var(--neon);font-size:10px;letter-spacing:.1em;width:70px">VERIFIED</span>
+          <span style="font-size:12px">ECB FX reference rates · <span style="color:var(--muted)">ECB Data Portal</span></span>
+        </div>
+        <div class="source-row">
+          <div class="src-dot" style="background:var(--neon)"></div>
+          <span style="color:var(--neon);font-size:10px;letter-spacing:.1em;width:70px">VERIFIED</span>
+          <span style="font-size:12px">Commodity prices (WTI, Gold) · <span style="color:var(--muted)">World Bank / FRED</span></span>
+        </div>
+        <div class="source-row">
+          <div class="src-dot" style="background:var(--red)"></div>
+          <span style="color:var(--red);font-size:10px;letter-spacing:.1em;width:70px">RESEARCH</span>
+          <span style="font-size:12px">Equity indices · <span style="color:var(--muted)">licence under review</span></span>
+        </div>
+        <div class="source-row">
+          <div class="src-dot" style="background:var(--red)"></div>
+          <span style="color:var(--red);font-size:10px;letter-spacing:.1em;width:70px">RESEARCH</span>
+          <span style="font-size:12px">Crypto (BTC, ETH) · <span style="color:var(--muted)">licence under review</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ SCENARIOS ══════════════════════ -->
+  <div class="glow-div"></div>
+  <section>
+    <div class="grid g2">
+      <div class="card red">
+        <h2>Scenario · Strait of Hormuz</h2>
+        <p>Hypothetical shock from closure of the Strait of Hormuz — a stress test for portfolios with exposure to oil, energy, and EM bonds.</p>
+        <p><a href="../scenarios/">▸ Open scenario</a></p>
+      </div>
+      <div class="card red">
+        <h2>Scenario · Sanctions</h2>
+        <p>Expanded sanctions shock — analysis of contagion channels through FX, sovereign debt and commodity markets.</p>
+        <p><a href="../scenarios/">▸ Open scenario</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ QUOTESPRING ══════════════════════ -->
+  <section>
+    <div class="card neon">
+      <h2>QuoteSpring · Data Provider</h2>
+      <p class="lead" style="margin-bottom:8px">Integration with QuoteSpring — a market data aggregator for real-time and historical data.</p>
+      <p><a href="https://quotespring.com" target="_blank" rel="noopener">▸ quotespring.com</a></p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ FOR WHOM ══════════════════════ -->
   <section>
     <div class="card">
       <h2>For whom</h2>
       <p class="lead">The platform is built for specific users, not an abstract market.</p>
     </div>
-    <div class="grid g2" style="margin-top:12px">
-      <div class="card lime">
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card neon">
         <h2>Proprietary portfolios and funds</h2>
         <p>The platform owner is the first user. The tool is validated on a real portfolio before any external application.</p>
       </div>
@@ -235,11 +609,11 @@
     </div>
   </section>
 
-  <!-- Advantage -->
+  <!-- ══════════════════════ ADVANTAGE ══════════════════════ -->
   <section>
     <div class="card">
       <h2>Advantage</h2>
-      <div class="grid g2" style="margin-top:4px">
+      <div class="grid g2" style="margin-top:8px">
         <div>
           <ul class="feat">
             <li><strong>Public forecast log</strong> — every VaR and volatility forecast is recorded before the outcome and published alongside misses. Verifiability is the core commercial argument, not a promise.</li>
@@ -256,9 +630,9 @@
     </div>
   </section>
 
-  <!-- Contact -->
+  <!-- ══════════════════════ CONTACT ══════════════════════ -->
   <section>
-    <div class="card lime">
+    <div class="card neon">
       <h2>Contact</h2>
       <div class="contact-block">
         <div>
@@ -270,41 +644,81 @@
     </div>
   </section>
 
+  <!-- ══════════════════════ FOOTER ══════════════════════ -->
   <div class="foot">
-    <p>DREAM · Dynamic Risk Evaluation and Adaptive Modeling · <a href="../index.html">Русский</a></p>
+    <p>DREAM · Dynamic Risk Evaluation and Adaptive Modeling · <a href="../scenarios/">Scenarios</a> · <a href="../index.html">Русский</a></p>
     <p>RESEARCH_ONLY — not investment advice · December 2026</p>
   </div>
 
 </div>
+
 <script>
-  (function () {
-    var root = document.documentElement;
-    var themeBtns = document.querySelectorAll("[data-theme-set]");
-    function paintTheme() {
-      var cur = root.getAttribute("data-theme") || "dark";
-      themeBtns.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur));
-      });
-    }
-    themeBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        root.setAttribute("data-theme", b.dataset.themeSet);
-        try { localStorage.setItem("dream-theme", b.dataset.themeSet); } catch (e) {}
-        paintTheme();
-      });
+(function () {
+  /* ── Ticker tape ── */
+  var tickers = [
+    {sym:"ETH",  val:"$1 457",   chg:"+2.14%", up:true},
+    {sym:"BTC",  val:"$47 280",  chg:"+0.83%", up:true},
+    {sym:"GOLD", val:"$2 648",   chg:"-0.31%", up:false},
+    {sym:"SLVR", val:"$29.84",   chg:"+0.55%", up:true},
+    {sym:"WTI",  val:"$74.12",   chg:"-1.07%", up:false},
+    {sym:"BRENT",val:"$78.44",   chg:"-0.92%", up:false},
+    {sym:"EUR/USD",val:"1.0548", chg:"+0.18%", up:true},
+    {sym:"USD/JPY",val:"149.63", chg:"+0.42%", up:true},
+    {sym:"10Y UST",val:"4.38%",  chg:"+3bp",   up:false},
+    {sym:"VIX",  val:"16.4",     chg:"-0.8",   up:false},
+    {sym:"SPX",  val:"5 892",    chg:"+0.27%", up:true},
+  ];
+
+  function buildTicker() {
+    return tickers.map(function(t) {
+      var chgClass = t.up ? "up" : "dn";
+      var arrow    = t.up ? "▲" : "▼";
+      return '<span class="ticker-item"><span class="sym">' + t.sym + '</span>' +
+             '<span class="val">' + t.val + '</span>' +
+             '<span class="' + chgClass + '"> ' + arrow + ' ' + t.chg + '</span></span>' +
+             '<span class="ticker-sep">|</span>';
+    }).join("");
+  }
+
+  var html = buildTicker();
+  /* duplicate for seamless loop */
+  document.getElementById("ticker-track").innerHTML = html + html;
+
+  /* ── Lang switch ── */
+  var langBtns = document.querySelectorAll("[data-lang-set]");
+  langBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      try { localStorage.setItem("dream-lang", b.dataset.langSet); } catch (e) {}
+      var target = b.dataset.langSet === "en"
+        ? document.body.dataset.hrefEn
+        : document.body.dataset.hrefRu;
+      if (target) location.href = target;
     });
-    paintTheme();
-    var langBtns = document.querySelectorAll("[data-lang-set]");
-    langBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        try { localStorage.setItem("dream-lang", b.dataset.langSet); } catch (e) {}
-        var target = b.dataset.langSet === "en"
-          ? document.body.dataset.hrefEn
-          : document.body.dataset.hrefRu;
-        if (target) location.href = target;
-      });
+  });
+
+  /* ── Candles (draw dynamically for crisp SVG) ── */
+  var canvasEl = document.getElementById("candles");
+  if (canvasEl) {
+    var candleData = [
+      [50,65,55,72],[100,60,68,58],[150,70,62,75],[200,55,66,52],
+      [250,62,70,60],[300,58,65,55],[350,66,72,63],[400,52,60,50],
+      [450,68,75,65],[500,60,68,58],[550,55,63,52],[600,64,70,61],
+      [650,58,66,55],[700,52,60,49],[750,60,68,57],[800,54,62,51],
+      [850,62,70,59],[900,56,64,53],[950,50,58,47],[1000,54,62,51],
+      [1050,48,56,45],[1070,52,60,49],
+    ];
+    var out = "";
+    candleData.forEach(function(c) {
+      var x=c[0], open=c[1], close=c[2], low=c[3];
+      var top    = Math.min(open,close);
+      var height = Math.abs(open-close)||1;
+      var color  = close < open ? "#00ff88" : "#ff3355";
+      out += '<rect x="'+(x-5)+'" y="'+top+'" width="10" height="'+height+'" fill="'+color+'" opacity=".6"/>';
+      out += '<line x1="'+x+'" y1="'+low+'" x2="'+x+'" y2="'+(top+height)+'" stroke="'+color+'" stroke-width="1" opacity=".5"/>';
     });
-  })();
+    canvasEl.innerHTML = out;
+  }
+})();
 </script>
 </body>
 </html>

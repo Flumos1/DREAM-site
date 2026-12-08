@@ -3,196 +3,410 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сценарии — DREAM</title>
-<script>
-  (function () {
-    var root = document.documentElement;
-    try {
-      var t = localStorage.getItem("dream-theme");
-      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
-    } catch (e) {}
-  })();
-</script>
+<title>Сценарии — DREAM Risk Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#07090d; --panel:#0d1219; --panel2:#111926; --line:#1e2a38;
-    --ink:#e9eef6; --muted:#8395a9; --dim:#5d6c7e;
-    --accent:#59e0ff; --lime:#c6f24e; --amber:#ffb340; --warn:#ff6b57;
-    --on-accent:#04212b; --on-lime:#16210a; --on-amber:#2a1a02; --on-warn:#2a0a06;
-    --glow1:rgba(89,224,255,.09); --glow2:rgba(198,242,78,.06);
-    --stamp-bg:rgba(255,107,87,.05);
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --bg:#000510;
+    --panel:#0a0f1a;
+    --panel2:#0d1424;
+    --line:#1a2535;
+    --line2:#0f1d2e;
+    --ink:#c8d8e8;
+    --muted:#8899aa;
+    --dim:#4a5a6a;
+    --neon:#00ff88;
+    --amber:#ffaa00;
+    --red:#ff3355;
+    --cyan:#00ccff;
+    --on-neon:#001a0d;
+    --grid-color:rgba(0,255,136,.045);
+    --scanline:rgba(0,0,0,.35);
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
     color-scheme:dark;
   }
-  :root[data-theme="light"]{
-    --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
-    --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
-    --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
-    --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
-    --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
-    --stamp-bg:rgba(179,56,42,.05);
-    color-scheme:light;
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  /* ── Grid background ── */
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--mono);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size:40px 40px;
   }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){
-      --bg:#f7f8f6; --panel:#ffffff; --panel2:#eef1ee; --line:#d7ddd8;
-      --ink:#12181d; --muted:#5b6b78; --dim:#7c8b97;
-      --accent:#0b7f9e; --lime:#4f7d00; --amber:#a56200; --warn:#b3382a;
-      --on-accent:#ffffff; --on-lime:#ffffff; --on-amber:#ffffff; --on-warn:#ffffff;
-      --glow1:rgba(11,127,158,.07); --glow2:rgba(79,125,0,.05);
-      --stamp-bg:rgba(179,56,42,.05);
-      color-scheme:light;
-    }
+
+  a{color:var(--neon);text-decoration:none}
+  a:hover{text-decoration:underline;color:#66ffaa}
+
+  /* ── Scanline overlay ── */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+      0deg,
+      var(--scanline) 0px,
+      var(--scanline) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events:none;
+    z-index:9999;
+    opacity:.18;
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:
-      radial-gradient(1200px 600px at 15% -10%, var(--glow1), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, var(--glow2), transparent 55%),
-      var(--bg);
-    color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .sheet{max-width:1120px;margin:0 auto;padding:24px 20px 56px}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
-    border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:14px}
-  .mark{width:36px;height:36px;border:1px solid var(--accent);border-radius:7px;position:relative;
-    box-shadow:0 0 20px rgba(89,224,255,.18) inset;flex:none}
-  .mark::before{content:"";position:absolute;left:8px;right:8px;top:17px;height:2px;
-    background:var(--lime);transform:rotate(-18deg)}
-  .mark::after{content:"";position:absolute;left:8px;right:8px;top:10px;height:2px;
-    background:var(--accent);opacity:.7;transform:rotate(6deg)}
-  .kicker{font:600 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-  .brand-name{margin:4px 0 0;font-size:22px;font-weight:700;letter-spacing:.04em}
-  .brand-sub{margin:2px 0 0;font-size:12px;color:var(--muted);font-family:var(--mono)}
-  .stamp{border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:7px 10px;
-    font:600 10px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-    max-width:280px;text-align:center;transform:rotate(-1.2deg);background:var(--stamp-bg)}
-  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+
+  /* ── Ticker tape ── */
+  .ticker-wrap{
+    background:#000;
+    border-bottom:1px solid var(--neon);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:7px 0;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 0 20px rgba(0,255,136,.12);
+  }
+  .ticker-track{
+    display:inline-block;
+    animation:ticker-scroll 55s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused}
+  @keyframes ticker-scroll{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  .ticker-item{
+    display:inline-block;
+    padding:0 32px;
+    font:600 11px/1 var(--mono);
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+  .ticker-item .sym{color:var(--cyan);margin-right:6px}
+  .ticker-item .val{color:var(--ink)}
+  .ticker-item .up{color:var(--neon)}
+  .ticker-item .dn{color:var(--red)}
+  .ticker-sep{color:var(--dim);margin:0 8px}
+
+  /* ── Layout ── */
+  .sheet{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+
+  /* ── Top bar ── */
+  .top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:16px}
+
+  .mark{
+    width:42px;height:42px;
+    border:1px solid var(--neon);
+    border-radius:6px;
+    position:relative;
+    flex:none;
+    box-shadow:0 0 18px rgba(0,255,136,.25) inset, 0 0 10px rgba(0,255,136,.15);
+  }
+  .mark svg{position:absolute;inset:5px}
+
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+  .brand-name{margin:5px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 20px rgba(0,255,136,.4)}
+  .brand-sub{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+  /* Stamp */
+  .stamp{
+    border:1px solid var(--red);
+    color:var(--red);
+    border-radius:4px;
+    padding:8px 12px;
+    font:700 10px/1.3 var(--mono);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    text-align:center;
+    transform:rotate(-1.2deg);
+    background:rgba(255,51,85,.06);
+    animation:stamp-blink 2.4s ease-in-out infinite;
+    max-width:280px;
+  }
+  @keyframes stamp-blink{
+    0%,100%{box-shadow:0 0 6px rgba(255,51,85,.3)}
+    50%{box-shadow:0 0 18px rgba(255,51,85,.7),0 0 4px rgba(255,51,85,.5) inset}
+  }
+
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel)}
   .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);
-    padding:7px 10px;cursor:pointer;letter-spacing:.06em}
-  .seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
-  .seg button:hover{color:var(--accent)}
-  .hero{margin:0 0 32px}
-  .hero h2{margin:0 0 10px;font-size:28px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
-  .hero p{margin:0 0 10px;font-size:16px;color:var(--muted);max-width:680px}
-  .breadcrumb{font:500 12px/1 var(--mono);color:var(--dim);margin-bottom:20px}
+    padding:7px 11px;cursor:pointer;letter-spacing:.08em;transition:color .15s}
+  .seg button[aria-pressed="true"]{background:rgba(0,255,136,.1);color:var(--neon)}
+  .seg button:hover{color:var(--neon)}
+
+  /* ── Breadcrumb ── */
+  .breadcrumb{
+    font:500 11px/1 var(--mono);
+    color:var(--dim);
+    margin-bottom:20px;
+    letter-spacing:.08em;
+  }
   .breadcrumb a{color:var(--muted)}
-  .breadcrumb a:hover{color:var(--accent)}
+  .breadcrumb a:hover{color:var(--neon)}
+
+  /* ── Hero ── */
+  .hero{margin:0 0 32px}
+  .hero-label{font:600 10px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+    color:var(--neon);margin-bottom:12px}
+  .hero h2{margin:0 0 12px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#fff}
+  .hero p{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:720px;line-height:1.65}
+
+  /* ── Grid ── */
   .grid{display:grid;gap:16px}
   .g2{grid-template-columns:1fr 1fr}
   @media(max-width:860px){.g2{grid-template-columns:1fr}}
-  .card{background:linear-gradient(180deg,var(--panel2),transparent 70%),var(--panel);
-    border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);opacity:.65}
-  .card.lime::before{background:var(--lime)}
+
+  /* ── Cards ── */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 4px);
+    pointer-events:none;
+    opacity:.6;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.7}
+  .card.neon::before{background:var(--neon)}
   .card.amber::before{background:var(--amber)}
-  .card.warn::before{background:var(--warn)}
-  .card h2{margin:0 0 10px;font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .card p{margin:0 0 8px;font-size:14px}
-  .scenario-title{font-size:17px;font-weight:700;margin:0 0 14px;line-height:1.3}
+  .card.red::before{background:var(--red)}
+
+  .card h2{
+    margin:0 0 12px;
+    font:700 9px/1 var(--mono);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .card p{margin:0 0 8px;font-size:13px;line-height:1.6}
+  .note{font-size:11.5px;color:var(--muted)}
+
+  /* ── Scenario title ── */
+  .scenario-title{
+    font-size:16px;
+    font-weight:700;
+    color:#fff;
+    margin:0 0 16px;
+    letter-spacing:.02em;
+    line-height:1.3;
+  }
+
+  /* ── Layers ── */
   .layers{display:flex;flex-direction:column;gap:0}
-  .layer{padding:10px 0;border-bottom:1px dashed var(--line)}
+
+  .layer{
+    padding:10px 0;
+    border-bottom:1px solid var(--line2);
+  }
   .layer:last-child{border-bottom:0}
-  .layer-label{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
-    color:var(--muted);margin-bottom:6px}
-  .layer-rows{display:flex;flex-direction:column;gap:4px}
-  .layer-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px}
-  .layer-row span:first-child{color:var(--dim);font-family:var(--mono);font-size:12px;white-space:nowrap}
-  .layer-row span:last-child{color:var(--ink);text-align:right}
-  .status-badge{display:inline-block;margin-top:14px;padding:4px 9px;border-radius:4px;
-    font:700 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
-    border:1px solid var(--warn);color:var(--warn);background:var(--stamp-bg)}
-  .warn-banner{background:var(--stamp-bg);border:1px solid var(--warn);border-radius:8px;
-    padding:14px 18px;margin:28px 0 0;color:var(--warn);font:600 12px/1.6 var(--mono);
-    letter-spacing:.08em;text-transform:uppercase;text-align:center}
-  .note{font-size:12.5px;color:var(--muted)}
-  .foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
+
+  .layer-label{
+    font:700 9px/1 var(--mono);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .layer-label.mil{color:var(--red)}
+  .layer-label.eco{color:var(--amber)}
+  .layer-label.mkt{color:var(--neon)}
+
+  .layer-rows{display:flex;flex-direction:column;gap:5px}
+
+  .layer-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    font-size:12.5px;
+  }
+  .layer-row span:first-child{
+    color:var(--dim);
+    font-size:11px;
+    white-space:nowrap;
+  }
+  .layer-row .val-neon{color:var(--neon);font-weight:600}
+  .layer-row .val-amber{color:var(--amber);font-weight:600}
+  .layer-row .val-red{color:var(--red);font-weight:600}
+  .layer-row .val-cyan{color:var(--cyan);font-weight:600}
+  .layer-row .val-ink{color:var(--ink);font-weight:500}
+
+  /* ── Status badge ── */
+  .status-badge{
+    display:inline-block;
+    margin-top:16px;
+    padding:4px 10px;
+    border-radius:3px;
+    font:700 9px/1 var(--mono);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    border:1px solid rgba(255,51,85,.4);
+    color:var(--red);
+    background:rgba(255,51,85,.07);
+    animation:stamp-blink 2.4s ease-in-out infinite;
+  }
+
+  /* ── Warn banner ── */
+  .warn-banner{
+    background:rgba(255,51,85,.06);
+    border:1px solid var(--red);
+    border-radius:6px;
+    padding:14px 20px;
+    margin:20px 0;
+    color:var(--red);
+    font:700 11px/1.6 var(--mono);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    text-align:center;
+    animation:stamp-blink 2.4s ease-in-out infinite;
+  }
+
+  /* ── Glow divider ── */
+  .glow-div{
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--neon),transparent);
+    opacity:.3;
+    margin:28px 0;
+  }
+
+  /* ── Terminal cursor blink ── */
+  .cursor{
+    display:inline-block;width:8px;height:14px;background:var(--neon);
+    vertical-align:middle;margin-left:4px;
+    animation:cur-blink 1s step-end infinite;
+  }
+  @keyframes cur-blink{0%,100%{opacity:1}50%{opacity:0}}
+
+  /* ── Footer ── */
+  .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
   .foot p{margin:0 0 5px}
-  section{margin-bottom:28px}
+
+  section{margin-bottom:24px}
 </style>
 </head>
 <body>
+
+<!-- ══════════════════════ TICKER TAPE ══════════════════════ -->
+<div class="ticker-wrap" aria-label="Рыночные данные">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
 <div class="sheet">
 
+  <!-- ══════════════════════ TOP BAR ══════════════════════ -->
   <div class="top">
     <div class="brand">
-      <div class="mark" aria-hidden="true"></div>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="2,22 8,14 14,18 20,8 26,12 30,6"
+            stroke="#00ff88" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="20" y1="8" x2="20" y2="30" stroke="#ff3355" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
+          <text x="21" y="20" fill="#ff3355" font-size="5" font-family="monospace" opacity=".9">VaR</text>
+        </svg>
+      </div>
       <div>
-        <div class="kicker">DREAM · платформа риска</div>
-        <div class="brand-name">DREAM</div>
+        <div class="kicker">DREAM · RISK TERMINAL</div>
+        <div class="brand-name">DREAM<span class="cursor"></span></div>
         <div class="brand-sub">Dynamic Risk Evaluation and Adaptive Modeling</div>
       </div>
     </div>
     <div>
       <div class="stamp">RESEARCH_ONLY<br>Не инвестиционная рекомендация</div>
       <div class="tools">
-        <span class="seg" id="theme-switch" role="group" aria-label="Светлая / Тёмная">
-          <button type="button" data-theme-set="light">Светлая</button>
-          <button type="button" data-theme-set="dark">Тёмная</button>
+        <span class="seg" id="lang-switch" role="group" aria-label="Язык">
+          <button type="button" data-lang-set="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang-set="en">EN</button>
         </span>
       </div>
     </div>
   </div>
 
+  <!-- ══════════════════════ BREADCRUMB ══════════════════════ -->
   <div class="breadcrumb">
-    <a href="../">DREAM</a> → Сценарии
+    <a href="../">DREAM</a> ▸ Сценарии
   </div>
 
+  <!-- ══════════════════════ HERO ══════════════════════ -->
   <div class="hero">
+    <div class="hero-label">▸ SCENARIO_MODULE · STRESS_TEST · RESEARCH_ONLY</div>
     <h2>Сценарии</h2>
     <p>Сценарные расчёты трёх слоёв платформы: военный (ИВМ), макроэкономический (AMFE) и рыночный (DREAM). Числа — сценарные допущения, не прогнозы.</p>
   </div>
 
+  <!-- ══════════════════════ СЦЕНАРИИ ══════════════════════ -->
   <section>
     <div class="grid g2">
 
-      <!-- Сценарий 1 -->
+      <!-- Сценарий 1 — Блокировка Ормуза -->
       <div class="card amber">
-        <h2>Сценарий 1</h2>
+        <h2>Сценарий 1 · Стресс-тест</h2>
         <div class="scenario-title">Блокировка Ормуза</div>
         <div class="layers">
 
           <div class="layer">
-            <div class="layer-label">Военный слой · ИВМ</div>
+            <div class="layer-label mil">▸ Военный слой · ИВМ</div>
             <div class="layer-rows">
               <div class="layer-row">
                 <span>Ограничение доступа</span>
-                <span>35%</span>
+                <span class="val-red">35%</span>
               </div>
               <div class="layer-row">
                 <span>Длительность</span>
-                <span>45 дней</span>
+                <span class="val-amber">45 дней</span>
               </div>
             </div>
           </div>
 
           <div class="layer">
-            <div class="layer-label">Экономика · AMFE</div>
+            <div class="layer-label eco">▸ Экономика · AMFE</div>
             <div class="layer-rows">
               <div class="layer-row">
                 <span>Нефть Brent</span>
-                <span>+10.5%</span>
+                <span class="val-red">+10.5%</span>
               </div>
               <div class="layer-row">
                 <span>Фрахтовый мультипликатор</span>
-                <span>×1.9</span>
+                <span class="val-amber">×1.9</span>
               </div>
             </div>
           </div>
 
           <div class="layer">
-            <div class="layer-label">Рынок · DREAM</div>
+            <div class="layer-label mkt">▸ Рынок · DREAM</div>
             <div class="layer-rows">
               <div class="layer-row">
                 <span>Волатильность</span>
-                <span>×1.2</span>
+                <span class="val-amber">×1.2</span>
               </div>
               <div class="layer-row">
                 <span>Портфель</span>
-                <span>−1.6%</span>
+                <span class="val-red">−1.6%</span>
               </div>
             </div>
           </div>
@@ -201,46 +415,46 @@
         <div class="status-badge">RESEARCH_ONLY</div>
       </div>
 
-      <!-- Сценарий 2 -->
-      <div class="card warn">
-        <h2>Сценарий 2</h2>
+      <!-- Сценарий 2 — Санкции против ОПК -->
+      <div class="card red">
+        <h2>Сценарий 2 · Стресс-тест</h2>
         <div class="scenario-title">Санкции против ОПК</div>
         <div class="layers">
 
           <div class="layer">
-            <div class="layer-label">Военный слой · ИВМ</div>
+            <div class="layer-label mil">▸ Военный слой · ИВМ</div>
             <div class="layer-rows">
               <div class="layer-row">
                 <span>Деградация ИВМ</span>
-                <span>−15% за год</span>
+                <span class="val-red">−15% за год</span>
               </div>
             </div>
           </div>
 
           <div class="layer">
-            <div class="layer-label">Экономика · AMFE</div>
+            <div class="layer-label eco">▸ Экономика · AMFE</div>
             <div class="layer-rows">
               <div class="layer-row">
                 <span>ВВП</span>
-                <span>−3%</span>
+                <span class="val-red">−3%</span>
               </div>
               <div class="layer-row">
                 <span>Торговый оборот</span>
-                <span>−7.5%</span>
+                <span class="val-red">−7.5%</span>
               </div>
             </div>
           </div>
 
           <div class="layer">
-            <div class="layer-label">Рынок · DREAM</div>
+            <div class="layer-label mkt">▸ Рынок · DREAM</div>
             <div class="layer-rows">
               <div class="layer-row">
                 <span>Акции ОПК</span>
-                <span>−6%</span>
+                <span class="val-red">−6%</span>
               </div>
               <div class="layer-row">
                 <span>Кредитный спред</span>
-                <span>+90 bps</span>
+                <span class="val-amber">+90 bps</span>
               </div>
             </div>
           </div>
@@ -252,41 +466,67 @@
     </div>
   </section>
 
+  <div class="glow-div"></div>
+
+  <!-- ══════════════════════ ОГРАНИЧЕНИЯ ══════════════════════ -->
   <section>
     <div class="card">
-      <h2>Ограничения</h2>
+      <h2>Ограничения · admission=false</h2>
       <p>Все числа — сценарные допущения. Ни одна модель не допущена. admission=false.</p>
       <p class="note">Сценарии предназначены исключительно для исследовательских целей. Платформа DREAM находится в стадии разработки и не является инструментом принятия инвестиционных решений. Числовые значения получены в результате сценарного моделирования и не представляют собой прогноз, рекомендацию или оценку вероятности событий.</p>
     </div>
   </section>
 
-  <div class="warn-banner">RESEARCH_ONLY — ни одна модель не допущена к применению · admission=false</div>
+  <div class="warn-banner">⚠ RESEARCH_ONLY — ни одна модель не допущена к применению · admission=false ⚠</div>
 
+  <!-- ══════════════════════ FOOTER ══════════════════════ -->
   <div class="foot">
     <p>DREAM · Dynamic Risk Evaluation and Adaptive Modeling · <a href="../">На главную</a></p>
     <p>RESEARCH_ONLY — не является инвестиционной рекомендацией · Декабрь 2026</p>
   </div>
 
 </div>
+
 <script>
-  (function () {
-    var root = document.documentElement;
-    var themeBtns = document.querySelectorAll("[data-theme-set]");
-    function paintTheme() {
-      var cur = root.getAttribute("data-theme") || "dark";
-      themeBtns.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.dataset.themeSet === cur));
-      });
-    }
-    themeBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        root.setAttribute("data-theme", b.dataset.themeSet);
-        try { localStorage.setItem("dream-theme", b.dataset.themeSet); } catch (e) {}
-        paintTheme();
-      });
+(function () {
+  /* ── Ticker tape ── */
+  var tickers = [
+    {sym:"ETH",  val:"$1 457",   chg:"+2.14%", up:true},
+    {sym:"BTC",  val:"$47 280",  chg:"+0.83%", up:true},
+    {sym:"GOLD", val:"$2 648",   chg:"-0.31%", up:false},
+    {sym:"SLVR", val:"$29.84",   chg:"+0.55%", up:true},
+    {sym:"WTI",  val:"$74.12",   chg:"-1.07%", up:false},
+    {sym:"BRENT",val:"$78.44",   chg:"-0.92%", up:false},
+    {sym:"EUR/USD",val:"1.0548", chg:"+0.18%", up:true},
+    {sym:"USD/JPY",val:"149.63", chg:"+0.42%", up:true},
+    {sym:"10Y UST",val:"4.38%",  chg:"+3bp",   up:false},
+    {sym:"VIX",  val:"16.4",     chg:"-0.8",   up:false},
+    {sym:"SPX",  val:"5 892",    chg:"+0.27%", up:true},
+  ];
+
+  function buildTicker() {
+    return tickers.map(function(t) {
+      var chgClass = t.up ? "up" : "dn";
+      var arrow    = t.up ? "▲" : "▼";
+      return '<span class="ticker-item"><span class="sym">' + t.sym + '</span>' +
+             '<span class="val">' + t.val + '</span>' +
+             '<span class="' + chgClass + '"> ' + arrow + ' ' + t.chg + '</span></span>' +
+             '<span class="ticker-sep">|</span>';
+    }).join("");
+  }
+
+  var html = buildTicker();
+  document.getElementById("ticker-track").innerHTML = html + html;
+
+  /* ── Lang switch ── */
+  var langBtns = document.querySelectorAll("[data-lang-set]");
+  langBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      try { localStorage.setItem("dream-lang", b.dataset.langSet); } catch (e) {}
+      if (b.dataset.langSet === "ru") location.href = "../";
     });
-    paintTheme();
-  })();
+  });
+})();
 </script>
 </body>
 </html>
