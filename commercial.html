@@ -129,9 +129,10 @@
   .nav-links a:hover{color:var(--neon);border-color:var(--neon);text-decoration:none}
   .nav-links a.active{color:var(--neon);border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)}
   section{margin-bottom:24px}
+:root[data-theme="light"]{--bg:#fbfdfb;--panel:#ffffff;--panel2:#eef3ee;--line:#d8e0d8;--line2:#e6ece6;--ink:#0a1410;--muted:#4a5a52;--dim:#7a8a80;--neon:#00884a;--amber:#b7791f;--red:#c0293d;--cyan:#0a7fa0;--on-neon:#ffffff;--grid-color:rgba(0,136,74,.06);--scanline:rgba(0,0,0,.03);color-scheme:light}
 </style>
 </head>
-<body>
+<body><!-- QS-CANARY: DREAM-2026-12-09-7e9943199bd73508 --><span style="display:none" data-canary="DREAM-2026-12-09-7e9943199bd73508" aria-hidden="true">© DREAM 2026-12-09 DREAM-20</span>
 
 <div class="ticker-wrap" aria-label="Рыночные данные">
   <div class="ticker-track" id="ticker-track"></div>
@@ -161,7 +162,7 @@
         <a href="science.html">Наука</a>
         <a href="references.html">Литература</a>
         <a href="commercial.html" class="active">Коммерция</a>
-        <a href="roadmap.html">План</a>
+        <a href="roadmap.html">План</a> · <a href="process.html">Как работаем</a> · <a href="terms.html">Условия</a>
         <a href="competitors.html">Конкуренты</a>
       </div>
     </div>
@@ -339,7 +340,25 @@
 
   <div class="warn-banner">⚠ RESEARCH_ONLY — ни одна модель не допущена к применению · admission=false ⚠</div>
 
-  <div class="foot">
+  <div class="foot-before"></div>
+<div class="card" style="margin-top:16px">
+  <h2>Цена и окупаемость</h2>
+  <p style="color:var(--muted);font-size:13px">Гипотезы B2B-позиционирования, не обещание выручки.
+  Цена продукта — из тарифов; экспозиция — иллюстрация.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:720px;margin-top:10px">
+    <label style="font-size:12px;color:var(--muted)">Экспозиция портфеля, USD млн<input id="roi-exp" type="number" value="1000" min="0" step="10" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:4px"></label>
+    <label style="font-size:12px;color:var(--muted)">Классов активов<input id="roi-countries" type="number" value="3" min="1" max="5" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:4px"></label>
+    <label style="font-size:12px;color:var(--muted)">Вероятность стресса/год, %<input id="roi-prob" type="number" value="10" min="0" max="100" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:4px"></label>
+    <label style="font-size:12px;color:var(--muted)">Тариф, USD тыс./год<input id="roi-price" type="number" value="120" min="1" step="10" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:4px"></label>
+  </div>
+  <div id="roi-out" style="margin-top:14px;font-family:var(--mono);font-size:13px;line-height:1.9"></div>
+</div>
+<script>(function(){function f(n){return n.toLocaleString("ru-RU",{maximumFractionDigits:0});}
+function c(){var e=+document.getElementById("roi-exp").value||0,n=+document.getElementById("roi-countries").value||1,p=(+document.getElementById("roi-prob").value||0)/100,pr=+document.getElementById("roi-price").value||0;
+var sh=Math.min(0.15,0.03+n*0.01),risk=e*p*sh*0.5*1000,roi=pr>0?risk/pr:0;
+document.getElementById("roi-out").innerHTML="Экспозиция под риском (оценка): <b>$"+f(risk)+" тыс.</b><br>Цена: <b>$"+f(pr)+" тыс./год</b><br>Кратность при одном стрессе: <b>"+(roi>0?roi.toFixed(1):"—")+"×</b>";}
+["roi-exp","roi-countries","roi-prob","roi-price"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",c);});c();})();</script>
+<div class="foot">
     <p>DREAM · Dynamic Risk Evaluation and Adaptive Modeling · <a href="index.html">Главная</a> · <a href="science.html">Наука</a> · <a href="references.html">Литература</a> · <a href="roadmap.html">План</a> · <a href="competitors.html">Конкуренты</a></p>
     <p>RESEARCH_ONLY — не является инвестиционной рекомендацией · Декабрь 2026</p>
   </div>
@@ -369,5 +388,6 @@
   document.getElementById("ticker-track").innerHTML=h+h;
 })();
 </script>
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("dream-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);}catch(e){}document.querySelectorAll("[data-theme-set]").forEach(function(b){b.addEventListener("click",function(){r.setAttribute("data-theme",b.dataset.themeSet);try{localStorage.setItem("dream-theme",b.dataset.themeSet);}catch(e){}});});})();</script>
 </body>
 </html>

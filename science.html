@@ -124,9 +124,10 @@
   .nav-links a:hover{color:var(--neon);border-color:var(--neon);text-decoration:none}
   .nav-links a.active{color:var(--neon);border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)}
   section{margin-bottom:24px}
+:root[data-theme="light"]{--bg:#fbfdfb;--panel:#ffffff;--panel2:#eef3ee;--line:#d8e0d8;--line2:#e6ece6;--ink:#0a1410;--muted:#4a5a52;--dim:#7a8a80;--neon:#00884a;--amber:#b7791f;--red:#c0293d;--cyan:#0a7fa0;--on-neon:#ffffff;--grid-color:rgba(0,136,74,.06);--scanline:rgba(0,0,0,.03);color-scheme:light}
 </style>
 </head>
-<body>
+<body><!-- QS-CANARY: DREAM-2026-12-09-e4b4a30a6aceef9d --><span style="display:none" data-canary="DREAM-2026-12-09-e4b4a30a6aceef9d" aria-hidden="true">© DREAM 2026-12-09 DREAM-20</span>
 
 <div class="ticker-wrap" aria-label="Рыночные данные">
   <div class="ticker-track" id="ticker-track"></div>
@@ -156,7 +157,7 @@
         <a href="science.html" class="active">Наука</a>
         <a href="references.html">Литература</a>
         <a href="commercial.html">Коммерция</a>
-        <a href="roadmap.html">План</a>
+        <a href="roadmap.html">План</a> · <a href="process.html">Как работаем</a> · <a href="terms.html">Условия</a>
         <a href="competitors.html">Конкуренты</a>
       </div>
       </div>
@@ -451,5 +452,6 @@
   document.getElementById("ticker-track").innerHTML=h+h;
 })();
 </script>
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("dream-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);}catch(e){}document.querySelectorAll("[data-theme-set]").forEach(function(b){b.addEventListener("click",function(){r.setAttribute("data-theme",b.dataset.themeSet);try{localStorage.setItem("dream-theme",b.dataset.themeSet);}catch(e){}});});})();</script>
 </body>
 </html>
