@@ -164,11 +164,17 @@
     text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:5px 10px;}
   .nav-links a:hover{color:var(--neon);border-color:var(--neon);text-decoration:none}
   .nav-links a.active{color:var(--neon);border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel)}
+  .seg button{border:0;background:transparent;color:var(--muted);font:600 11px/1 var(--mono);
+    padding:7px 11px;cursor:pointer;letter-spacing:.08em;transition:color .15s}
+  .seg button[aria-pressed="true"]{background:rgba(0,255,136,.1);color:var(--neon)}
+  .seg button:hover{color:var(--neon)}
   section{margin-bottom:24px}
 :root[data-theme="light"]{--bg:#fbfdfb;--panel:#ffffff;--panel2:#eef3ee;--line:#d8e0d8;--line2:#e6ece6;--ink:#0a1410;--muted:#4a5a52;--dim:#7a8a80;--neon:#00884a;--amber:#b7791f;--red:#c0293d;--cyan:#0a7fa0;--on-neon:#ffffff;--grid-color:rgba(0,136,74,.06);--scanline:rgba(0,0,0,.03);color-scheme:light}
 </style>
 </head>
-<body><!-- QS-CANARY: DREAM-2026-12-10-f30fdb248e71a071 --><span style="display:none" data-canary="DREAM-2026-12-10-f30fdb248e71a071" aria-hidden="true">© DREAM 2026-12-10 DREAM-20</span>
+<body data-href-ru="roadmap.html" data-href-en="en/roadmap.html"><!-- QS-CANARY: DREAM-2026-12-10-fa59413bf3d81fa1 --><span style="display:none" data-canary="DREAM-2026-12-10-fa59413bf3d81fa1" aria-hidden="true">© DREAM 2026-12-10 DREAM-20</span>
 
 <div class="ticker-wrap" aria-label="Рыночные данные">
   <div class="ticker-track" id="ticker-track"></div>
@@ -194,6 +200,12 @@
     </div>
     <div>
       <div class="stamp">RESEARCH_ONLY<br>Не инвестиционная рекомендация</div>
+      <div class="tools">
+        <span class="seg" id="theme-switch" role="group" aria-label="Тема"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></span><span class="seg" id="lang-switch" role="group" aria-label="Язык">
+          <button type="button" data-lang-set="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang-set="en">EN</button>
+        </span>
+      </div>
       <div class="nav-links">
         <a href="science.html">Наука</a>
         <a href="references.html">Литература</a>
@@ -535,6 +547,14 @@
   document.getElementById("ticker-track").innerHTML=h+h;
 })();
 </script>
-<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("dream-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);}catch(e){}document.querySelectorAll("[data-theme-set]").forEach(function(b){b.addEventListener("click",function(){r.setAttribute("data-theme",b.dataset.themeSet);try{localStorage.setItem("dream-theme",b.dataset.themeSet);}catch(e){}});});})();</script>
+<script>(function(){
+  var r=document.documentElement;
+  function paintTheme(){var cur=r.getAttribute("data-theme")||"dark";document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeSet===cur));});}
+  try{var t=localStorage.getItem("dream-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);}catch(e){}
+  document.querySelectorAll("[data-theme-set]").forEach(function(b){b.addEventListener("click",function(){r.setAttribute("data-theme",b.dataset.themeSet);try{localStorage.setItem("dream-theme",b.dataset.themeSet);}catch(e){}paintTheme();});});
+  paintTheme();
+  var curLang=document.documentElement.lang==="en"?"en":"ru";
+  document.querySelectorAll("[data-lang-set]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.langSet===curLang));b.addEventListener("click",function(){try{localStorage.setItem("dream-lang",b.dataset.langSet);}catch(e){}var target=b.dataset.langSet==="en"?document.body.dataset.hrefEn:document.body.dataset.hrefRu;if(target)location.href=target;});});
+})();</script>
 </body>
 </html>
