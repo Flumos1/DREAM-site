@@ -312,14 +312,14 @@
           <div class="tl-dot inprog">3</div>
           <div class="tl-body">
             <div class="tl-title inprog-title">Этап 3 — Реальные данные и масштаб <span class="pill pill-cyan">IN PROGRESS</span></div>
-            <div class="tl-desc">Загрузчики реальных данных (US Treasury, ECB, World Bank, EIA). Первый бэктест на 730 наблюдениях: EWMA (0 нарушений — слишком консервативен), Historical VaR (18 нарушений — кластеризация). Следующий шаг: t-VaR df=5. Гипотетические стрессы. Теневой трек. Публичный журнал риска.</div>
+            <div class="tl-desc">Загрузчики реальных данных (US Treasury, ECB, World Bank, EIA). Бэктесты на 730 наблюдениях Treasury и мультиактиве rates+FX (ECB EUR/USD). Эволюция методов VaR: EWMA-Normal → EWMA-t → Historical → EWMA-Hist → EVT-GPD → условная EVT. Условная EVT (GARCH(1,1)+GPD на остатках) — первый метод, прошедший Kupiec на 99%; авто-выбор порога по стабильности ξ (4–5 нарушений) — лучшее попадание в цель 1%. Гипотетические стрессы. Теневой трек. Публичный журнал риска.</div>
             <div class="tl-artifacts">
               <span class="artifact done">730 obs Treasury</span>
-              <span class="artifact done">EWMA backtest</span>
-              <span class="artifact done">Hist VaR backtest</span>
-              <span class="artifact inprog">t-VaR df=5 → next</span>
-              <span class="artifact inprog">ECB loader</span>
-              <span class="artifact inprog">World Bank loader</span>
+              <span class="artifact done">8 методов VaR</span>
+              <span class="artifact done">GARCH-EVT Kupiec PASS</span>
+              <span class="artifact done">мультиактив rates+FX</span>
+              <span class="artifact inprog">сырьё → next</span>
+              <span class="artifact inprog">V2-рецензия</span>
             </div>
           </div>
         </div>

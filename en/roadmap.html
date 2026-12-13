@@ -312,14 +312,14 @@
           <div class="tl-dot inprog">3</div>
           <div class="tl-body">
             <div class="tl-title inprog-title">Stage 3 — Real data and scale <span class="pill pill-cyan">IN PROGRESS</span></div>
-            <div class="tl-desc">Real-data loaders (US Treasury, ECB, World Bank, EIA). First backtest on 730 observations: EWMA (0 violations — too conservative), Historical VaR (18 violations — clustering). Next step: t-VaR df=5. Hypothetical stresses. Shadow track. Public risk log.</div>
+            <div class="tl-desc">Real-data loaders (US Treasury, ECB, World Bank, EIA). Backtests on 730 Treasury observations and a multi-asset rates+FX panel (ECB EUR/USD). VaR method evolution: EWMA-Normal → EWMA-t → Historical → EWMA-Hist → EVT-GPD → conditional EVT. Conditional EVT (GARCH(1,1)+GPD on residuals) is the first method to pass Kupiec at 99%; shape-stability threshold selection (4–5 violations) is the closest hit to the 1% target. Hypothetical stresses. Shadow track. Public risk log.</div>
             <div class="tl-artifacts">
               <span class="artifact done">730 obs Treasury</span>
-              <span class="artifact done">EWMA backtest</span>
-              <span class="artifact done">Hist VaR backtest</span>
-              <span class="artifact inprog">t-VaR df=5 → next</span>
-              <span class="artifact inprog">ECB loader</span>
-              <span class="artifact inprog">World Bank loader</span>
+              <span class="artifact done">8 VaR methods</span>
+              <span class="artifact done">GARCH-EVT Kupiec PASS</span>
+              <span class="artifact done">multi-asset rates+FX</span>
+              <span class="artifact inprog">commodities → next</span>
+              <span class="artifact inprog">V2 review</span>
             </div>
           </div>
         </div>
