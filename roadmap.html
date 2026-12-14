@@ -312,13 +312,13 @@
           <div class="tl-dot inprog">3</div>
           <div class="tl-body">
             <div class="tl-title inprog-title">Этап 3 — Реальные данные и масштаб <span class="pill pill-cyan">IN PROGRESS</span></div>
-            <div class="tl-desc">Загрузчики реальных данных (US Treasury, ECB, World Bank, EIA). Бэктесты на 730 наблюдениях Treasury и мультиактиве rates+FX (ECB EUR/USD). Эволюция методов VaR: EWMA-Normal → EWMA-t → Historical → EWMA-Hist → EVT-GPD → условная EVT. Условная EVT (GARCH(1,1)+GPD на остатках) — первый метод, прошедший Kupiec на 99%; авто-выбор порога по стабильности ξ (4–5 нарушений) — лучшее попадание в цель 1%. Гипотетические стрессы. Теневой трек. Публичный журнал риска.</div>
+            <div class="tl-desc">Загрузчики реальных данных (US Treasury, ECB, World Bank, EIA). Бэктесты на Treasury (730 набл., 2024–2026) и rates+FX (ECB EUR/USD). 8 методов VaR: EWMA-Normal → EWMA-t → Historical → EWMA-Hist → EVT-GPD → условная EVT (GARCH-EVT, t-инновации, авто-порог ξ). Найден и исправлен дефект сортировки дат; на корректной панели 6 методов в зоне 1% (Kupiec PASS), EWMA-Hist FAIL. Следующий шаг — точные LR-тесты и бэктест ES. Гипотетические стрессы. Теневой трек. Публичный журнал риска.</div>
             <div class="tl-artifacts">
               <span class="artifact done">730 obs Treasury</span>
               <span class="artifact done">8 методов VaR</span>
-              <span class="artifact done">GARCH-EVT Kupiec PASS</span>
+              <span class="artifact done">дефект дат исправлен</span>
               <span class="artifact done">мультиактив rates+FX</span>
-              <span class="artifact inprog">сырьё — ждёт ключ EIA</span>
+              <span class="artifact inprog">LR-тесты + ES-бэктест → next</span>
               <span class="artifact inprog">V2-рецензия</span>
             </div>
           </div>
